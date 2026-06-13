@@ -101,7 +101,7 @@ export default function Header() {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => onNavClick(e, item.href)}
-                className="relative text-[12px] uppercase tracking-[0.16em] font-medium text-muted hover:text-ink transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
+                className="relative text-[12px] uppercase tracking-[0.16em] font-medium text-ink/75 hover:text-accent transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
               >
                 {item.label}
               </a>

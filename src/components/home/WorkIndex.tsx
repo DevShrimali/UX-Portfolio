@@ -128,7 +128,7 @@ export default function WorkIndex() {
         <ScrollReveal delay={0.15}>
           <div className="mt-14 flex justify-center">
             <Button href="/work" variant="dark" magnetic arrow>
-              All 19 projects
+              All projects
             </Button>
           </div>
         </ScrollReveal>

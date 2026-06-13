@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces, Playball } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import TransitionProvider from "@/components/layout/TransitionProvider";
@@ -19,6 +19,12 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   axes: ["SOFT", "opsz"],
   style: ["normal", "italic"],
+});
+
+const playball = Playball({
+  variable: "--font-playball",
+  weight: "400",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -60,7 +66,7 @@ export default function RootLayout({
         <Script src="/has-visited.js" strategy="beforeInteractive" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${playball.variable} antialiased`}
       >
         <TransitionProvider>{children}</TransitionProvider>
       </body>
