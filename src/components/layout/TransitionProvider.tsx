@@ -73,20 +73,20 @@ export default function TransitionProvider({ children }: { children: React.React
       // Fade out logo and percentage numbering overlay together before the curtain opens
       tl.to([brandRef.current, numberRef.current], {
         opacity: 0,
-        y: -20,
-        duration: 0.4,
+        y: -16,
+        duration: 0.22,
         ease: "power2.in",
       });
 
       tl.to(topPanelRef.current, {
         yPercent: -100,
-        duration: 0.85,
+        duration: 0.5,
         ease: "power3.inOut",
       }, "-=0.05");
 
       tl.to(bottomPanelRef.current, {
         yPercent: 100,
-        duration: 0.85,
+        duration: 0.5,
         ease: "power3.inOut",
       }, "<");
 
@@ -101,19 +101,17 @@ export default function TransitionProvider({ children }: { children: React.React
     };
 
     const interval = setInterval(() => {
-      const isReady = document.readyState === "complete";
+      const isReady = document.readyState === "complete" || document.readyState === "interactive";
       if (progress < 99) {
-        progress += Math.random() * 3 + 1;
+        progress += isReady ? Math.random() * 18 + 12 : Math.random() * 5 + 3;
         if (progress >= 99) progress = 99;
         setCount(Math.floor(progress));
       } else {
-        if (isReady) {
-          clearInterval(interval);
-          setCount(100);
-          setTimeout(triggerExit, 200);
-        }
+        clearInterval(interval);
+        setCount(100);
+        setTimeout(triggerExit, 60);
       }
-    }, 40);
+    }, 16);
   }
 
   function triggerTransition(href: string) {
@@ -124,13 +122,13 @@ export default function TransitionProvider({ children }: { children: React.React
     // Slide top and bottom curtain panels shut
     tl.to(topPanelRef.current, {
       yPercent: 0,
-      duration: 0.55,
-      ease: "power3.inOut",
+      duration: 0.32,
+      ease: "power2.out",
     });
     tl.to(bottomPanelRef.current, {
       yPercent: 0,
-      duration: 0.55,
-      ease: "power3.inOut",
+      duration: 0.32,
+      ease: "power2.out",
     }, "<");
     
     tl.call(() => {
@@ -144,14 +142,14 @@ export default function TransitionProvider({ children }: { children: React.React
     // Slide top and bottom curtain panels open
     tl.to(topPanelRef.current, {
       yPercent: -100,
-      duration: 0.6,
-      ease: "power3.inOut",
-      delay: 0.1,
+      duration: 0.4,
+      ease: "power2.out",
+      delay: 0.05,
     });
     tl.to(bottomPanelRef.current, {
       yPercent: 100,
-      duration: 0.6,
-      ease: "power3.inOut",
+      duration: 0.4,
+      ease: "power2.out",
     }, "<");
     
     tl.call(() => {
