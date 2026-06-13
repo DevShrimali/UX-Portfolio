@@ -87,21 +87,21 @@ export default function Header() {
   return (
     <>
       <motion.header
-        animate={{ y: hidden && !menuOpen ? "-110%" : "0%" }}
+        animate={{ y: hidden && !menuOpen ? -100 : 0 }}
         transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
-        className="fixed top-0 inset-x-0 z-50 bg-paper/85 backdrop-blur-md border-b border-line"
+        className="fixed top-4 md:top-6 inset-x-0 z-50 flex justify-center pointer-events-none"
       >
-        <div className="max-w-[90rem] mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
+        <div className="w-[90%] md:w-auto min-w-[320px] max-w-[90rem] mx-auto px-6 h-13 md:h-14 flex items-center justify-between gap-8 bg-paper/90 backdrop-blur-md border border-line/55 rounded-full shadow-[0_8px_30px_rgba(43,33,24,0.04)] pointer-events-auto">
           <Wordmark />
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-1.5">
             {NAV.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={(e) => onNavClick(e, item.href)}
-                className="relative text-[12px] uppercase tracking-[0.16em] font-medium text-ink/75 hover:text-accent transition-colors duration-200 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
+                className="text-[11px] uppercase tracking-[0.14em] font-bold text-ink/80 hover:text-accent hover:bg-accent/8 px-3.5 py-2 rounded-full transition-all duration-200"
               >
                 {item.label}
               </a>
@@ -110,10 +110,10 @@ export default function Header() {
               href={identity.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.16em] font-semibold text-ink border-b-2 border-accent pb-0.5 hover:text-accent transition-colors duration-200"
+              className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] font-bold text-paper bg-ink hover:bg-accent hover:text-paper px-4 py-2 rounded-full transition-all duration-200 shadow-sm"
             >
               Resume
-              <FiArrowUpRight size={13} />
+              <FiArrowUpRight size={12} className="relative -top-px" />
             </a>
           </nav>
 
@@ -122,9 +122,9 @@ export default function Header() {
             aria-label="Open menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
-            className="md:hidden flex items-center justify-center w-11 h-11 text-ink active:scale-90 transition-transform"
+            className="md:hidden flex items-center justify-center w-9 h-9 text-ink active:scale-90 transition-transform"
           >
-            <FiMenu size={22} />
+            <FiMenu size={20} />
           </button>
         </div>
       </motion.header>
