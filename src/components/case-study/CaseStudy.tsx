@@ -418,52 +418,9 @@ export default function CaseStudy({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* ── Body: Centered narrative chapters ── */}
-      <div className="max-w-4xl mx-auto px-5 md:px-10 pb-24 md:pb-32 flex flex-col gap-20 md:gap-28">
-        <Chapter n="01" kicker="Problem & context" title="The challenge">
-          <p className="text-base md:text-lg text-muted leading-[1.85]">{project.challenge}</p>
-        </Chapter>
-
-        <Chapter n="02" kicker="Role & responsibilities" title="What I owned">
-          <p className="text-base md:text-lg text-muted leading-[1.85] mb-7">{project.responsibilities}</p>
-          <div className="flex flex-wrap gap-2">
-            {project.skills.map((s) => (
-              <span
-                key={s}
-                className="text-[10px] uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full border border-line text-muted bg-white hover:border-accent/40 hover:text-accent transition-colors duration-300 shadow-sm"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-        </Chapter>
-
-        <Chapter n="03" kicker="Research & insights" title="What I found">
-          <div className="border-t border-line">
-            {researchInsights.slice(0, 4).map((insight, i) => (
-              <div key={i} className="flex gap-4 py-5 border-b border-line">
-                <span className="font-mono text-[11px] text-accent shrink-0 mt-1">0{i + 1}</span>
-                <p className="text-sm md:text-base text-ink/85 leading-relaxed">{insight}</p>
-              </div>
-            ))}
-          </div>
-        </Chapter>
-
-        <Chapter n="04" kicker="Outcome & impact" title="The solution">
-          <p className="text-base md:text-lg text-muted leading-[1.85] mb-10">{project.solution}</p>
-          {project.results.length > 0 && (
-            <div className="grid grid-cols-2 gap-3">
-              {project.results.map((r, i) => (
-                <ResultStat key={i} text={r} />
-              ))}
-            </div>
-          )}
-        </Chapter>
-      </div>
-
       {/* ── Gallery ── */}
       {project.gallery.length > 0 && (
-        <div className="max-w-[80rem] mx-auto px-5 md:px-10 pb-24 md:pb-32">
+        <div className="max-w-[80rem] mx-auto px-5 md:px-10 pb-20 md:pb-28">
           <div className="flex items-end justify-between mb-8 border-b border-line pb-5">
             <h2 className="font-display text-2xl md:text-3xl text-ink">
               {isLogoShowcase ? "The marks" : "Final screens"}
@@ -512,6 +469,49 @@ export default function CaseStudy({ project }: { project: Project }) {
           </div>
         </div>
       )}
+
+      {/* ── Body: Centered narrative chapters ── */}
+      <div className="max-w-4xl mx-auto px-5 md:px-10 pb-24 md:pb-32 flex flex-col gap-20 md:gap-28">
+        <Chapter n="01" kicker="Problem & context" title="The challenge">
+          <p className="text-base md:text-lg text-muted leading-[1.85]">{project.challenge}</p>
+        </Chapter>
+
+        <Chapter n="02" kicker="Role & responsibilities" title="What I owned">
+          <p className="text-base md:text-lg text-muted leading-[1.85] mb-7">{project.responsibilities}</p>
+          <div className="flex flex-wrap gap-2">
+            {project.skills.map((s) => (
+              <span
+                key={s}
+                className="text-[10px] uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full border border-line text-muted bg-white hover:border-accent/40 hover:text-accent transition-colors duration-300 shadow-sm"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        </Chapter>
+
+        <Chapter n="03" kicker="Research & insights" title="What I found">
+          <div className="border-t border-line">
+            {researchInsights.slice(0, 4).map((insight, i) => (
+              <div key={i} className="flex gap-4 py-5 border-b border-line">
+                <span className="font-mono text-[11px] text-accent shrink-0 mt-1">0{i + 1}</span>
+                <p className="text-sm md:text-base text-ink/85 leading-relaxed">{insight}</p>
+              </div>
+            ))}
+          </div>
+        </Chapter>
+
+        <Chapter n="04" kicker="Outcome & impact" title="The solution">
+          <p className="text-base md:text-lg text-muted leading-[1.85] mb-10">{project.solution}</p>
+          {project.results.length > 0 && (
+            <div className="grid grid-cols-2 gap-3">
+              {project.results.map((r, i) => (
+                <ResultStat key={i} text={r} />
+              ))}
+            </div>
+          )}
+        </Chapter>
+      </div>
 
       {lightbox !== null && (
         <Lightbox images={project.gallery} startIndex={lightbox} onClose={() => setLightbox(null)} />
