@@ -11,29 +11,91 @@ import { experience, education } from "@/data/profile";
  */
 export default function Journey() {
   const timelineRef = useGsapReveal<HTMLDivElement>((container) => {
-    gsap.fromTo(
-      container.querySelectorAll(".tl-entry"),
-      { y: 36, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        stagger: 0.12,
-        duration: 0.85,
-        ease: "power3.out",
-        scrollTrigger: { trigger: container, start: "top 78%", once: true },
-      }
-    );
+    // Draw vertical spine dynamically on scroll
     gsap.fromTo(
       container.querySelector(".tl-spine"),
       { scaleY: 0 },
       {
         scaleY: 1,
-        duration: 1.4,
-        ease: "power2.inOut",
+        ease: "none",
         transformOrigin: "top center",
-        scrollTrigger: { trigger: container, start: "top 78%", once: true },
+        scrollTrigger: {
+          trigger: container.querySelector(".tl-spine"),
+          start: "top 75%",
+          end: "bottom 85%",
+          scrub: 0.8,
+        }
       }
     );
+
+    const mm = gsap.matchMedia();
+
+    // Desktop animations (min-width: 768px): slide sides horizontally
+    mm.add("(min-width: 768px)", () => {
+      const entries = container.querySelectorAll(".tl-entry");
+      entries.forEach((entry) => {
+        const dot = entry.querySelector(".tl-dot");
+        const date = entry.querySelector(".tl-date");
+        const content = entry.querySelector(".tl-content");
+        const isLeft = entry.classList.contains("tl-left");
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: entry,
+            start: "top 78%",
+            toggleActions: "play none none reverse",
+          }
+        });
+
+        tl.fromTo(dot, 
+          { scale: 0, opacity: 0 }, 
+          { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }
+        );
+
+        tl.fromTo(date,
+          { x: isLeft ? -20 : 20, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
+          "-=0.3"
+        );
+
+        tl.fromTo(content,
+          { x: isLeft ? 20 : -20, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+          "-=0.45"
+        );
+      });
+    });
+
+    // Mobile animations (max-width: 767px): slide vertically
+    mm.add("(max-width: 767px)", () => {
+      const entries = container.querySelectorAll(".tl-entry");
+      entries.forEach((entry) => {
+        const dot = entry.querySelector(".tl-dot");
+        const date = entry.querySelector(".tl-date");
+        const content = entry.querySelector(".tl-content");
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: entry,
+            start: "top 82%",
+            toggleActions: "play none none reverse",
+          }
+        });
+
+        tl.fromTo(dot, 
+          { scale: 0, opacity: 0 }, 
+          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.2)" }
+        );
+
+        tl.fromTo([date, content],
+          { y: 15, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power2.out" },
+          "-=0.25"
+        );
+      });
+    });
+
+    return () => mm.revert();
   });
 
   const eduRef = useGsapReveal<HTMLDivElement>((container) => {
@@ -46,7 +108,11 @@ export default function Journey() {
         stagger: 0.07,
         duration: 0.8,
         ease: "power3.out",
-        scrollTrigger: { trigger: container, start: "top 85%", once: true },
+        scrollTrigger: { 
+          trigger: container, 
+          start: "top 85%", 
+          toggleActions: "play none none reverse" 
+        },
       }
     );
   });
@@ -75,12 +141,12 @@ export default function Journey() {
                 <div
                   key={`${exp.company}-${exp.dates}`}
                   className={`tl-entry relative grid md:grid-cols-2 gap-4 md:gap-16 pl-12 md:pl-0 ${
-                    left ? "" : ""
+                    left ? "tl-left" : "tl-right"
                   }`}
                 >
                   {/* Node dot */}
                   <span
-                    className={`absolute left-5 md:left-1/2 top-2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-[3px] border-paper z-10 ${
+                    className={`tl-dot absolute left-5 md:left-1/2 top-2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-[3px] border-paper z-10 ${
                       exp.current ? "bg-accent" : "bg-ink/30"
                     }`}
                   />
@@ -90,7 +156,7 @@ export default function Journey() {
 
                   {/* Date side */}
                   <div
-                    className={`md:flex md:items-start ${
+                    className={`tl-date md:flex md:items-start ${
                       left ? "md:justify-end md:pr-10 md:order-1" : "md:justify-start md:pl-10 md:order-2"
                     }`}
                   >
@@ -106,7 +172,7 @@ export default function Journey() {
 
                   {/* Content side */}
                   <div
-                    className={`${
+                    className={`tl-content ${
                       left ? "md:order-2 md:pl-10" : "md:order-1 md:pr-10 md:text-right"
                     }`}
                   >
