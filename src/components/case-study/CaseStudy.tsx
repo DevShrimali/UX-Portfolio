@@ -37,7 +37,7 @@ function MetaSidebar({ project }: { project: Project }) {
             href={project.behanceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-[#0057ff] text-white text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-[#0047d4] transition-all duration-250 active:scale-[0.98] shadow-sm"
+            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-[#0057ff] text-white text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-[#0047d4] transition-all duration-250 active:scale-[0.98] shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_6px_rgba(0,0,0,0.35),0_8px_20px_rgba(0,87,255,0.18)] hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.35),inset_-2px_-2px_6px_rgba(0,0,0,0.45),0_10px_24px_rgba(0,87,255,0.22)]"
           >
             <span className="truncate">{project.behanceLabel || "Behance case study"}</span>
             <span className="font-display font-black text-sm italic tracking-normal shrink-0">Bē</span>
@@ -48,7 +48,7 @@ function MetaSidebar({ project }: { project: Project }) {
             href={project.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-ink text-paper text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-accent hover:text-paper transition-all duration-250 active:scale-[0.98] shadow-sm"
+            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-ink text-paper text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-250 active:scale-[0.98] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.25),inset_-2px_-2px_6px_rgba(0,0,0,0.45),0_8px_20px_rgba(43,33,24,0.15)] hover:bg-accent hover:text-paper hover:shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_6px_rgba(0,0,0,0.25),0_8px_20px_rgba(232,89,12,0.18)]"
           >
             <span>Live website</span>
             <FiArrowUpRight size={14} className="shrink-0" />
@@ -59,7 +59,7 @@ function MetaSidebar({ project }: { project: Project }) {
             href={project.appStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-[#155cb8] transition-all duration-250 active:scale-[0.98] shadow-sm"
+            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-[#155cb8] transition-all duration-250 active:scale-[0.98] shadow-[inset_2.5px_2.5px_4.5px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_6px_rgba(0,0,0,0.25),0_8px_20px_rgba(26,115,232,0.18)] hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.35),inset_-2px_-2px_6px_rgba(0,0,0,0.35),0_10px_24px_rgba(26,115,232,0.22)]"
           >
             <span>Play Store App</span>
             <FaGooglePlay size={12} className="shrink-0" />
@@ -130,7 +130,7 @@ function NextProject({ next }: { next: Project }) {
           </h2>
           <p className="text-sm text-paper/40 mt-3">{next.subtitle}</p>
         </div>
-        <span className="w-14 h-14 md:w-20 md:h-20 shrink-0 rounded-full border border-paper/20 flex items-center justify-center text-paper group-hover:bg-accent group-hover:border-accent group-hover:rotate-12 transition-all duration-300">
+        <span className="w-14 h-14 md:w-20 md:h-20 shrink-0 rounded-full border border-paper/25 bg-paper/5 flex items-center justify-center text-paper shadow-[inset_1.5px_1.5px_3.5px_rgba(255,255,255,0.15),inset_-1.5px_-1.5px_4.5px_rgba(0,0,0,0.15),0_4px_12px_rgba(0,0,0,0.05)] group-hover:bg-accent group-hover:border-accent/0 group-hover:rotate-12 group-hover:shadow-[inset_2.5px_2.5px_5px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_7px_rgba(0,0,0,0.25),0_12px_24px_rgba(232,89,12,0.25)] transition-all duration-300">
           <FiArrowUpRight size={26} />
         </span>
       </div>

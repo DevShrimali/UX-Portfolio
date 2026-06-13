@@ -141,7 +141,7 @@ export default function WorkExplorer() {
                 </p>
               </div>
 
-              <span className="hidden sm:flex w-14 h-14 rounded-full border border-line items-center justify-center text-ink group-hover:bg-accent group-hover:border-accent group-hover:text-paper group-hover:rotate-12 transition-all duration-300 shrink-0">
+              <span className="hidden sm:flex w-14 h-14 rounded-full border border-line bg-white items-center justify-center text-ink shadow-[inset_1.5px_1.5px_3.5px_rgba(255,255,255,0.85),inset_-1.5px_-1.5px_4.5px_rgba(43,33,24,0.06),0_4px_12px_rgba(43,33,24,0.02)] group-hover:bg-accent group-hover:border-accent/0 group-hover:text-paper group-hover:rotate-12 group-hover:shadow-[inset_2.5px_2.5px_5px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_7px_rgba(0,0,0,0.25),0_12px_24px_rgba(232,89,12,0.25)] transition-all duration-300 shrink-0">
                 <FiArrowUpRight size={20} />
               </span>
             </Link>

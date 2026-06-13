@@ -100,7 +100,7 @@ export default function WorkIndex() {
                 </div>
                 
                 {/* Action button icon */}
-                <span className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-ink group-hover:bg-accent group-hover:border-accent group-hover:text-paper group-hover:rotate-45 transition-all duration-300 shrink-0 mt-1">
+                <span className="w-11 h-11 rounded-full border border-line bg-white flex items-center justify-center text-ink shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.85),inset_-1.5px_-1.5px_4px_rgba(43,33,24,0.06),0_4px_12px_rgba(43,33,24,0.02)] group-hover:bg-accent group-hover:border-accent/0 group-hover:text-paper group-hover:rotate-45 group-hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.45),inset_-2px_-2px_6px_rgba(0,0,0,0.25),0_8px_16px_rgba(232,89,12,0.22)] transition-all duration-300 shrink-0 mt-1">
                   <FiArrowUpRight size={18} />
                 </span>
               </div>

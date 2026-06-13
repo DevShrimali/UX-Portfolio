@@ -13,9 +13,9 @@ type ButtonProps = {
 };
 
 const VARIANTS: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  solid: "bg-accent text-paper hover:bg-ink",
-  dark: "bg-ink text-paper hover:bg-accent",
-  outline: "border border-ink/20 text-ink hover:border-accent hover:text-accent",
+  solid: "bg-accent text-paper shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_6px_rgba(0,0,0,0.25),0_8px_20px_rgba(232,89,12,0.18)] hover:bg-ink hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.25),inset_-2px_-2px_6px_rgba(0,0,0,0.45),0_8px_20px_rgba(43,33,24,0.15)]",
+  dark: "bg-ink text-paper shadow-[inset_2px_2px_4px_rgba(255,255,255,0.25),inset_-2px_-2px_6px_rgba(0,0,0,0.45),0_8px_20px_rgba(43,33,24,0.15)] hover:bg-accent hover:shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_6px_rgba(0,0,0,0.25),0_8px_20px_rgba(232,89,12,0.18)]",
+  outline: "bg-white border border-line text-ink shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.9),inset_-2.5px_-2.5px_6px_rgba(43,33,24,0.06),0_6px_14px_rgba(43,33,24,0.03)] hover:border-accent hover:text-accent hover:shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.85),inset_-2.5px_-2.5px_6px_rgba(232,89,12,0.08),0_8px_18px_rgba(232,89,12,0.08)]",
 };
 
 export default function Button({
