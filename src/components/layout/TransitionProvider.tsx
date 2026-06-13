@@ -32,6 +32,7 @@ export default function TransitionProvider({ children }: { children: React.React
   const [isInitialLoading, setIsInitialLoading] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const pendingOpenRef = useRef(false);
+  const routeLoadedRef = useRef(false);
 
   useEffect(() => {
     const hasVisited = sessionStorage.getItem("hasVisited");
@@ -117,23 +118,40 @@ export default function TransitionProvider({ children }: { children: React.React
   function triggerTransition(href: string) {
     if (isTransitioning || isInitialLoading) return;
     setIsTransitioning(true);
+    routeLoadedRef.current = false;
+    pendingOpenRef.current = true;
+
+    // Start pushing the route immediately in parallel with curtain animation!
+    router.push(href);
     
     const tl = gsap.timeline();
     // Slide top and bottom curtain panels shut
     tl.to(topPanelRef.current, {
       yPercent: 0,
-      duration: 0.32,
+      duration: 0.28,
       ease: "power2.out",
     });
     tl.to(bottomPanelRef.current, {
       yPercent: 0,
-      duration: 0.32,
+      duration: 0.28,
       ease: "power2.out",
     }, "<");
     
     tl.call(() => {
-      pendingOpenRef.current = true;
-      router.push(href);
+      // If the route has already loaded (e.g. instant local page resolve), slide open now.
+      if (routeLoadedRef.current) {
+        pendingOpenRef.current = false;
+        slideCurtainOpen();
+      } else {
+        // Fallback safety timeout: force open curtains after 1.5 seconds if loading hangs
+        const fallback = setTimeout(() => {
+          if (pendingOpenRef.current) {
+            pendingOpenRef.current = false;
+            slideCurtainOpen();
+          }
+        }, 1500);
+        return () => clearTimeout(fallback);
+      }
     });
   }
 
@@ -142,13 +160,13 @@ export default function TransitionProvider({ children }: { children: React.React
     // Slide top and bottom curtain panels open
     tl.to(topPanelRef.current, {
       yPercent: -100,
-      duration: 0.4,
+      duration: 0.38,
       ease: "power2.out",
-      delay: 0.05,
+      delay: 0.02,
     });
     tl.to(bottomPanelRef.current, {
       yPercent: 100,
-      duration: 0.4,
+      duration: 0.38,
       ease: "power2.out",
     }, "<");
     
@@ -168,9 +186,15 @@ export default function TransitionProvider({ children }: { children: React.React
   // Slide open once NextJS has completed the route change/pathname change
   useEffect(() => {
     console.log("pathname changed:", pathname, "pendingOpenRef:", pendingOpenRef.current);
+    routeLoadedRef.current = true;
     if (pendingOpenRef.current) {
-      pendingOpenRef.current = false;
-      slideCurtainOpen();
+      // If the curtains have finished closing (i.e. not actively animating), open them now.
+      // Otherwise, the tl.call block in triggerTransition will handle it once closed.
+      const isAnimating = gsap.isTweening(topPanelRef.current) || gsap.isTweening(bottomPanelRef.current);
+      if (!isAnimating) {
+        pendingOpenRef.current = false;
+        slideCurtainOpen();
+      }
     }
   }, [pathname]);
 
@@ -202,8 +226,32 @@ export default function TransitionProvider({ children }: { children: React.React
       }
     };
 
+    const handleLinkHover = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const anchor = target.closest("a");
+      if (!anchor) return;
+
+      const href = anchor.getAttribute("href");
+      const targetAttr = anchor.getAttribute("target");
+      const isDownload = anchor.hasAttribute("download");
+
+      if (
+        href &&
+        href.startsWith("/") &&
+        !href.startsWith("/#") &&
+        targetAttr !== "_blank" &&
+        !isDownload
+      ) {
+        router.prefetch(href);
+      }
+    };
+
     document.addEventListener("click", handleLinkClick, { capture: true });
-    return () => document.removeEventListener("click", handleLinkClick, { capture: true });
+    document.addEventListener("mouseover", handleLinkHover, { capture: true, passive: true });
+    return () => {
+      document.removeEventListener("click", handleLinkClick, { capture: true });
+      document.removeEventListener("mouseover", handleLinkHover, { capture: true });
+    };
   }, [isTransitioning, isInitialLoading]);
 
   return (
