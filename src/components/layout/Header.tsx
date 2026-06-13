@@ -91,7 +91,7 @@ export default function Header() {
         transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
         className="fixed top-4 md:top-6 inset-x-0 z-50 flex justify-center pointer-events-none"
       >
-        <div className="w-[90%] md:w-auto min-w-[320px] max-w-[90rem] mx-auto px-6 h-13 md:h-14 flex items-center justify-between gap-8 bg-paper/90 backdrop-blur-md border border-line/55 rounded-full shadow-[0_8px_30px_rgba(43,33,24,0.04)] pointer-events-auto">
+        <div className="w-[90%] md:w-auto min-w-[320px] max-w-[90rem] mx-auto px-6 h-13 md:h-14 flex items-center justify-between gap-8 bg-paper/95 backdrop-blur-md border border-line/45 rounded-full shadow-[inset_2px_2px_4px_rgba(255,255,255,0.9),inset_-2px_-2px_6px_rgba(43,33,24,0.05),0_12px_32px_rgba(43,33,24,0.05)] pointer-events-auto">
           <Wordmark />
 
           {/* Desktop nav */}
@@ -110,7 +110,7 @@ export default function Header() {
               href={identity.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] font-bold text-paper bg-ink hover:bg-accent hover:text-paper px-4 py-2 rounded-full transition-all duration-200 shadow-sm"
+              className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] font-bold text-paper bg-ink px-4 py-2 rounded-full shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.25),inset_-1.5px_-1.5px_4px_rgba(0,0,0,0.45),0_4px_10px_rgba(0,0,0,0.1)] hover:bg-accent hover:text-paper hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.45),inset_-2px_-2px_5px_rgba(0,0,0,0.25),0_6px_12px_rgba(232,89,12,0.15)] transition-all duration-200"
             >
               Resume
               <FiArrowUpRight size={12} className="relative -top-px" />

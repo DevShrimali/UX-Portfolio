@@ -63,7 +63,7 @@ export default function WorkIndex() {
               className="work-card group block"
             >
               {/* Image Container with precise aspect ratio */}
-              <div className="relative aspect-[16/10.5] w-full rounded-[1.8rem] overflow-hidden border border-line bg-cream shadow-[0_4px_24px_rgba(43,33,24,0.02)] group-hover:shadow-[0_24px_48px_rgba(232,89,12,0.06)] group-hover:border-accent/20 transition-all duration-500 ease-out">
+              <div className="relative aspect-[16/10.5] w-full rounded-[1.8rem] overflow-hidden border border-line bg-cream shadow-[0_4px_24px_rgba(43,33,24,0.02)] group-hover:shadow-[0_24px_48px_rgba(43,33,24,0.05)] transition-all duration-500 ease-out">
                 {/* project image */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -76,10 +76,10 @@ export default function WorkIndex() {
                 
                 {/* Category & Year badges overlaid on top */}
                 <div className="absolute top-5 left-5 right-5 flex items-center justify-between pointer-events-none">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent bg-paper/95 backdrop-blur px-3.5 py-1.5 rounded-full border border-line/45 shadow-sm">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent bg-paper/95 backdrop-blur px-3.5 py-1.5 rounded-full border border-line/45 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.05),0_4px_10px_rgba(43,33,24,0.02)]">
                     {project.category}
                   </span>
-                  <span className="text-[10px] font-mono text-ink/70 bg-paper/95 backdrop-blur px-3 py-1.5 rounded-full border border-line/45 shadow-sm">
+                  <span className="text-[10px] font-mono text-ink/70 bg-paper/95 backdrop-blur px-3 py-1.5 rounded-full border border-line/45 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.05),0_4px_10px_rgba(43,33,24,0.02)]">
                     {project.year}
                   </span>
                 </div>

@@ -85,16 +85,16 @@ export default function WorkExplorer() {
                 key={cat}
                 onClick={() => setFilter(cat)}
                 aria-pressed={isActive}
-                className={`relative px-4.5 py-2 px-5 rounded-full text-[11px] uppercase tracking-[0.14em] font-medium border transition-colors duration-300 cursor-pointer active:scale-95 ${
+                className={`relative py-2 px-5 rounded-full text-[11px] uppercase tracking-[0.14em] font-medium transition-all duration-300 cursor-pointer active:scale-95 border ${
                   isActive
-                    ? "text-paper border-accent"
-                    : "text-muted border-line hover:border-ink/30 hover:text-ink"
+                    ? "text-paper border-accent/0"
+                    : "bg-white text-muted border-line/50 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.05),0_4px_10px_rgba(43,33,24,0.02)] hover:border-ink/20 hover:text-ink"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="wx-filter"
-                    className="absolute inset-0 bg-accent rounded-full"
+                    className="absolute inset-0 bg-accent rounded-full shadow-[inset_2px_2px_3.5px_rgba(255,255,255,0.45),inset_-2px_-2px_5px_rgba(0,0,0,0.25),0_6px_12px_rgba(232,89,12,0.15)]"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}

@@ -187,7 +187,7 @@ export default function CaseStudy({ project }: { project: Project }) {
       <header className="max-w-[80rem] mx-auto px-5 md:px-10 pt-16 md:pt-24 pb-8">
         <ScrollReveal>
           <div className="flex flex-wrap gap-2 mb-6">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent bg-accent-soft border border-accent/20 px-3 py-1.5 rounded-full">
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent bg-accent-soft border border-accent/20 px-3.5 py-1.5 rounded-full shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.55),inset_-1.5px_-1.5px_3.5px_rgba(232,89,12,0.1),0_4px_10px_rgba(232,89,12,0.03)]">
               {project.categoryLabel}
             </span>
             {project.tags
@@ -195,7 +195,7 @@ export default function CaseStudy({ project }: { project: Project }) {
               .map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] uppercase tracking-[0.1em] px-3 py-1.5 border border-line text-muted rounded-full"
+                  className="text-[10px] uppercase tracking-[0.1em] px-3.5 py-1.5 border border-line/50 text-muted bg-white rounded-full shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.04),0_4px_10px_rgba(43,33,24,0.02)]"
                 >
                   {tag}
                 </span>
