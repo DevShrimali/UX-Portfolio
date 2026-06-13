@@ -20,9 +20,9 @@ export default function Journey() {
         ease: "none",
         transformOrigin: "top center",
         scrollTrigger: {
-          trigger: container.querySelector(".tl-spine"),
-          start: "top 85%",
-          end: "bottom 92%",
+          trigger: container,
+          start: "top 95%",
+          end: "bottom 80%",
           scrub: true,
         }
       }
