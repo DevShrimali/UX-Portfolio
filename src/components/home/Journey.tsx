@@ -138,19 +138,25 @@ export default function Journey() {
             {education.map((edu) => (
               <div
                 key={`${edu.course}-${edu.dates}`}
-                className="edu-card group relative bg-card border border-line rounded-2xl p-6 pr-12 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1"
+                className="edu-card group relative bg-white border border-line/50 rounded-2xl p-6 pr-12 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.9),inset_-2px_-2px_6px_rgba(43,33,24,0.04),0_6px_14px_rgba(43,33,24,0.02)] transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#2b2118] hover:border-transparent hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.15),inset_-2px_-2px_6px_rgba(0,0,0,0.4),0_12px_24px_rgba(43,33,24,0.15)]"
               >
                 <div className="absolute top-6 right-6">
                   {getEducationIcon(edu.course)}
                 </div>
 
-                <p className="text-[11px] text-muted tracking-wide mb-3">{edu.dates}</p>
-                <h4 className="font-semibold text-ink text-[15px] leading-snug mb-1.5 pr-2">
+                <p className="text-[11px] text-muted tracking-wide mb-3 group-hover:text-paper/60 transition-colors duration-500">
+                  {edu.dates}
+                </p>
+                <h4 className="font-semibold text-ink text-[15px] leading-snug mb-1.5 pr-2 group-hover:text-paper transition-colors duration-500">
                   {edu.course}
                 </h4>
-                <p className="text-sm text-accent">{edu.institution}</p>
+                <p className="text-sm text-accent transition-colors duration-500">
+                  {edu.institution}
+                </p>
                 {edu.details && (
-                  <p className="text-[12px] text-muted leading-relaxed mt-3">{edu.details}</p>
+                  <p className="text-[12px] text-muted leading-relaxed mt-3 group-hover:text-paper/50 transition-colors duration-500">
+                    {edu.details}
+                  </p>
                 )}
               </div>
             ))}
