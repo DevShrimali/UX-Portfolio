@@ -128,7 +128,7 @@ export default function Footer() {
         </div>
 
         {/* Socials */}
-        <div className="ft-item flex flex-wrap items-center justify-center gap-3">
+        <div className="ft-item flex flex-wrap items-center justify-center gap-3.5">
           {socials.map((s) => (
             <Magnetic key={s.label} strength={0.25}>
               <a
@@ -136,7 +136,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex items-center justify-center w-12 h-12 rounded-full border border-paper/15 text-paper/60 hover:text-paper hover:border-accent hover:bg-accent transition-all duration-300"
+                className="flex items-center justify-center w-12 h-12 rounded-full border border-white/10 text-paper/70 bg-white/[0.05] shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.12),inset_-1.5px_-1.5px_3.5px_rgba(0,0,0,0.45),0_6px_12px_rgba(0,0,0,0.12)] hover:bg-accent hover:border-accent/30 hover:text-paper hover:-translate-y-0.5 hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.4),inset_-2px_-2px_4px_rgba(0,0,0,0.25),0_12px_24px_rgba(232,89,12,0.3)] transition-all duration-300"
               >
                 <s.icon size={17} />
               </a>

@@ -124,8 +124,8 @@ export default function Capabilities() {
               className="sticky"
               style={{ top: `${6 + i * 1.25}rem` }}
             >
-              <div className="group/card bg-card border border-line rounded-[1.8rem] p-7 md:p-12 shadow-[0_-8px_30px_rgba(43,33,24,0.05)] transition-all duration-300 hover:border-accent/30 hover:shadow-[0_12px_40px_rgba(232,89,12,0.06)]">
-                <div className="grid grid-cols-1 lg:grid-cols-[5rem_1fr_8rem_auto] gap-6 lg:gap-10 items-center">
+              <div className="group/card bg-card border border-line/65 rounded-[2rem] p-7 md:p-12 shadow-[inset_2.5px_2.5px_5px_rgba(255,255,255,0.95),inset_-2.5px_-2.5px_6px_rgba(43,33,24,0.04),0_6px_20px_rgba(43,33,24,0.015)] hover:shadow-[inset_3.5px_3.5px_6px_rgba(255,255,255,0.95),inset_-3.5px_-3.5px_8px_rgba(43,33,24,0.06),0_20px_40px_rgba(43,33,24,0.04)] hover:-translate-y-1 transition-all duration-500 ease-out">
+                <div className="grid grid-cols-1 lg:grid-cols-[5rem_1fr_9rem_auto] gap-6 lg:gap-10 items-center">
                   {/* Number column */}
                   <span className="font-mono text-sm text-accent hidden lg:block">{cap.num}</span>
 
@@ -145,7 +145,9 @@ export default function Capabilities() {
 
                     {/* SVG column */}
                     <div className="shrink-0 flex items-center justify-center">
-                      {renderSVG(cap.num)}
+                      <div className="flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white border border-line/60 p-3 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.04),0_4px_12px_rgba(43,33,24,0.015)] group-hover/card:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.95),inset_-2px_-2px_5px_rgba(43,33,24,0.05),0_10px_20px_rgba(43,33,24,0.03)] group-hover/card:border-accent/15 transition-all duration-500 ease-out">
+                        {renderSVG(cap.num)}
+                      </div>
                     </div>
                   </div>
 
@@ -154,7 +156,7 @@ export default function Capabilities() {
                     {cap.points.map((point) => (
                       <li
                         key={point}
-                        className="text-[11px] uppercase tracking-[0.12em] text-muted border border-line rounded-full px-3.5 py-1.5 whitespace-nowrap transition-colors duration-300 group-hover/card:border-accent/20 group-hover/card:text-ink"
+                        className="text-[10px] md:text-[11px] font-medium uppercase tracking-[0.12em] text-muted bg-white/70 border border-line/50 rounded-full px-3.5 py-1.5 whitespace-nowrap shadow-[inset_1px_1px_2px_rgba(255,255,255,0.95),inset_-1px_-1px_2.5px_rgba(43,33,24,0.03)] transition-all duration-350 hover:bg-accent-soft hover:border-accent/20 hover:text-accent hover:shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.7),inset_-1.5px_-1.5px_3px_rgba(232,89,12,0.05),0_4px_10px_rgba(232,89,12,0.03)] group-hover/card:bg-white group-hover/card:border-line/70 group-hover/card:shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3px_rgba(43,33,24,0.05),0_4px_10px_rgba(43,33,24,0.02)] cursor-default"
                       >
                         {point}
                       </li>
