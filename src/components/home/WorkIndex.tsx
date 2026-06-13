@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useCallback } from "react";
+
 import Link from "next/link";
 import gsap from "gsap";
 import { FiArrowUpRight } from "react-icons/fi";
@@ -19,15 +19,9 @@ function previewSrc(project: (typeof featuredProjects)[number]) {
  * cursor-following image preview on desktop, inline thumbs on mobile.
  */
 export default function WorkIndex() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
-  const moveX = useRef<((v: number) => void) | null>(null);
-  const moveY = useRef<((v: number) => void) | null>(null);
-  const [active, setActive] = useState<number | null>(null);
-
-  const rowsRef = useGsapReveal<HTMLDivElement>((container) => {
+  const cardsRef = useGsapReveal<HTMLDivElement>((container) => {
     gsap.fromTo(
-      container.querySelectorAll(".work-row"),
+      container.querySelectorAll(".work-card"),
       { y: 44, opacity: 0 },
       {
         y: 0,
@@ -40,25 +34,10 @@ export default function WorkIndex() {
     );
   });
 
-  const onMouseMove = useCallback((e: React.MouseEvent) => {
-    const section = sectionRef.current;
-    const preview = previewRef.current;
-    if (!section || !preview) return;
-    if (!moveX.current) {
-      moveX.current = gsap.quickTo(preview, "x", { duration: 0.45, ease: "power3.out" });
-      moveY.current = gsap.quickTo(preview, "y", { duration: 0.45, ease: "power3.out" });
-    }
-    const rect = section.getBoundingClientRect();
-    moveX.current(e.clientX - rect.left + 28);
-    moveY.current?.(e.clientY - rect.top - 110);
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="work"
       className="relative bg-paper py-24 md:py-36"
-      onMouseMove={onMouseMove}
     >
       <div className="max-w-[90rem] mx-auto px-5 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 md:mb-20">
@@ -75,86 +54,67 @@ export default function WorkIndex() {
           </ScrollReveal>
         </div>
 
-        {/* Index rows */}
-        <div ref={rowsRef} className="border-t border-line">
-          {featuredProjects.map((project, i) => (
+        {/* Asymmetric 2-column card grid */}
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
+          {featuredProjects.map((project) => (
             <Link
               key={project.id}
               href={`/work/${project.slug}`}
-              className="work-row group grid grid-cols-[2.5rem_1fr_auto] md:grid-cols-[5rem_1fr_auto_3.5rem] items-center gap-4 md:gap-8 py-7 md:py-9 border-b border-line transition-colors duration-300 hover:bg-cream/70 -mx-4 px-4 rounded-2xl"
-              onMouseEnter={() => setActive(i)}
-              onMouseLeave={() => setActive(null)}
+              className="work-card group block"
             >
-              <span className="font-mono text-xs text-muted group-hover:text-accent transition-colors">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-
-              <div className="min-w-0 flex items-center gap-5">
-                {/* Mobile-only thumb */}
-                <span className="lg:hidden relative w-16 h-16 rounded-xl overflow-hidden border border-line shrink-0 bg-cream">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={previewSrc(project)}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-display text-2xl md:text-4xl text-ink leading-snug truncate group-hover:translate-x-2 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]">
-                    {project.title}
+              {/* Image Container with precise aspect ratio */}
+              <div className="relative aspect-[16/10.5] w-full rounded-[1.8rem] overflow-hidden border border-line bg-cream shadow-[0_4px_24px_rgba(43,33,24,0.02)] group-hover:shadow-[0_24px_48px_rgba(232,89,12,0.06)] group-hover:border-accent/20 transition-all duration-500 ease-out">
+                {/* project image */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={previewSrc(project)}
+                  alt={project.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
+                />
+                
+                {/* Category & Year badges overlaid on top */}
+                <div className="absolute top-5 left-5 right-5 flex items-center justify-between pointer-events-none">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent bg-paper/95 backdrop-blur px-3.5 py-1.5 rounded-full border border-line/45 shadow-sm">
+                    {project.category}
                   </span>
-                  <span className="block text-sm text-muted mt-1 truncate">
-                    {project.subtitle}
+                  <span className="text-[10px] font-mono text-ink/70 bg-paper/95 backdrop-blur px-3 py-1.5 rounded-full border border-line/45 shadow-sm">
+                    {project.year}
                   </span>
-                </span>
+                </div>
+                
+                {/* Hover overlay graphic */}
+                <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               </div>
 
-              <span className="hidden md:flex flex-col items-end gap-1 shrink-0">
-                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent">
-                  {project.category}
+              {/* Text metadata below the card image */}
+              <div className="mt-6 flex justify-between items-start gap-4 px-2">
+                <div>
+                  <h3 className="font-display text-2xl md:text-3xl text-ink group-hover:text-accent transition-colors duration-300 leading-tight">
+                    {project.title}
+                  </h3>
+                  <p className="text-muted text-sm leading-relaxed mt-2.5 max-w-md">
+                    {project.subtitle}
+                  </p>
+                </div>
+                
+                {/* Action button icon */}
+                <span className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-ink group-hover:bg-accent group-hover:border-accent group-hover:text-paper group-hover:rotate-45 transition-all duration-300 shrink-0 mt-1">
+                  <FiArrowUpRight size={18} />
                 </span>
-                <span className="text-[11px] text-muted">{project.year}</span>
-              </span>
-
-              <span className="hidden md:flex w-12 h-12 rounded-full border border-line items-center justify-center text-ink group-hover:bg-accent group-hover:border-accent group-hover:text-paper transition-all duration-300 shrink-0">
-                <FiArrowUpRight size={18} />
-              </span>
+              </div>
             </Link>
           ))}
         </div>
 
         <ScrollReveal delay={0.15}>
-          <div className="mt-14 flex justify-center">
+          <div className="mt-16 flex justify-center">
             <Button href="/work" variant="dark" magnetic arrow>
               All projects
             </Button>
           </div>
         </ScrollReveal>
-      </div>
-
-      {/* Cursor-following preview (desktop, mouse only) */}
-      <div
-        ref={previewRef}
-        aria-hidden
-        className={`hidden lg:block absolute top-0 left-0 w-[22rem] aspect-[16/11] rounded-2xl overflow-hidden border border-line shadow-[0_30px_60px_rgba(43,33,24,0.18)] pointer-events-none z-20 transition-opacity duration-300 ${
-          active !== null ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        {featuredProjects.map((project, i) => (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            key={project.id}
-            src={previewSrc(project)}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-              active === i ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
       </div>
     </section>
   );
