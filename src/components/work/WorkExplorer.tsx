@@ -130,8 +130,6 @@ export default function WorkExplorer() {
                   <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent">
                     {project.category}
                   </span>
-                  <span className="w-1 h-1 rounded-full bg-line" />
-                  <span className="text-[11px] text-muted">{project.year}</span>
                 </div>
                 <h2 className="font-display text-2xl md:text-4xl text-ink leading-snug group-hover:text-accent transition-colors duration-300">
                   {project.title}

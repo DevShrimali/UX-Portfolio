@@ -14,7 +14,6 @@ import { getRelated, getNext, logosMetadata, type Project } from "@/data/project
 function MetaSidebar({ project }: { project: Project }) {
   const rows: { label: string; value: string }[] = [
     { label: "Role", value: project.role },
-    { label: "Year", value: project.year },
     { label: "Category", value: project.categoryLabel },
     { label: "Tools", value: project.tools.join(", ") },
   ];
@@ -211,14 +210,10 @@ export default function CaseStudy({ project }: { project: Project }) {
 
           {/* Project Details Banner */}
           <ScrollReveal delay={0.1}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-y border-line">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-8 border-y border-line">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.2em] text-muted/70 mb-2 font-bold">Role</p>
                 <p className="text-sm font-medium text-ink">{project.role}</p>
-              </div>
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-muted/70 mb-2 font-bold">Year</p>
-                <p className="text-sm font-medium text-ink">{project.year}</p>
               </div>
               <div>
                 <p className="text-[10px] uppercase tracking-[0.2em] text-muted/70 mb-2 font-bold">Core Tools</p>

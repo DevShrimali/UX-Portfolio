@@ -74,13 +74,10 @@ export default function WorkIndex() {
                   className="absolute inset-0 w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
                 />
                 
-                {/* Category & Year badges overlaid on top */}
-                <div className="absolute top-5 left-5 right-5 flex items-center justify-between pointer-events-none">
+                {/* Category badge overlaid on top */}
+                <div className="absolute top-5 left-5 pointer-events-none">
                   <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent bg-paper/95 backdrop-blur px-3.5 py-1.5 rounded-full border border-line/45 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.05),0_4px_10px_rgba(43,33,24,0.02)]">
                     {project.category}
-                  </span>
-                  <span className="text-[10px] font-mono text-ink/70 bg-paper/95 backdrop-blur px-3 py-1.5 rounded-full border border-line/45 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.05),0_4px_10px_rgba(43,33,24,0.02)]">
-                    {project.year}
                   </span>
                 </div>
                 
