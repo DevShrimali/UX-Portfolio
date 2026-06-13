@@ -11,7 +11,7 @@ import { experience, education } from "@/data/profile";
  */
 export default function Journey() {
   const timelineRef = useGsapReveal<HTMLDivElement>((container) => {
-    // Draw vertical spine dynamically on scroll
+    // Draw vertical spine dynamically on scroll - scrubbed to scroll
     gsap.fromTo(
       container.querySelector(".tl-spine"),
       { scaleY: 0 },
@@ -21,16 +21,16 @@ export default function Journey() {
         transformOrigin: "top center",
         scrollTrigger: {
           trigger: container.querySelector(".tl-spine"),
-          start: "top 75%",
-          end: "bottom 85%",
-          scrub: 0.8,
+          start: "top 85%",
+          end: "bottom 92%",
+          scrub: true,
         }
       }
     );
 
     const mm = gsap.matchMedia();
 
-    // Desktop animations (min-width: 768px): slide sides horizontally
+    // Desktop animations (min-width: 768px): slide sides horizontally, scrubbed to scroll
     mm.add("(min-width: 768px)", () => {
       const entries = container.querySelectorAll(".tl-entry");
       entries.forEach((entry) => {
@@ -42,31 +42,32 @@ export default function Journey() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: entry,
-            start: "top 78%",
-            toggleActions: "play none none reverse",
+            start: "top 95%", // starts entering when card is near the bottom
+            end: "top 62%",   // fully in place by upper-middle viewport
+            scrub: 0.5,       // smooth scroll-tied transition
           }
         });
 
         tl.fromTo(dot, 
-          { scale: 0, opacity: 0 }, 
-          { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }
+          { scale: 0.4, opacity: 0.2 }, 
+          { scale: 1, opacity: 1, duration: 1 }
         );
 
         tl.fromTo(date,
-          { x: isLeft ? -20 : 20, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.55, ease: "power2.out" },
-          "-=0.3"
+          { x: isLeft ? -45 : 45, opacity: 0 },
+          { x: 0, opacity: 1, duration: 1 },
+          "<"
         );
 
         tl.fromTo(content,
-          { x: isLeft ? 20 : -20, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
-          "-=0.45"
+          { x: isLeft ? 45 : -45, opacity: 0 },
+          { x: 0, opacity: 1, duration: 1 },
+          "<"
         );
       });
     });
 
-    // Mobile animations (max-width: 767px): slide vertically
+    // Mobile animations (max-width: 767px): slide vertically, scrubbed to scroll
     mm.add("(max-width: 767px)", () => {
       const entries = container.querySelectorAll(".tl-entry");
       entries.forEach((entry) => {
@@ -77,20 +78,27 @@ export default function Journey() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: entry,
-            start: "top 82%",
-            toggleActions: "play none none reverse",
+            start: "top 98%",
+            end: "top 72%",
+            scrub: 0.5,
           }
         });
 
         tl.fromTo(dot, 
-          { scale: 0, opacity: 0 }, 
-          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.2)" }
+          { scale: 0.4, opacity: 0.2 }, 
+          { scale: 1, opacity: 1, duration: 1 }
         );
 
-        tl.fromTo([date, content],
-          { y: 15, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power2.out" },
-          "-=0.25"
+        tl.fromTo(date,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8 },
+          "<"
+        );
+
+        tl.fromTo(content,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8 },
+          "-=0.4"
         );
       });
     });
@@ -101,17 +109,18 @@ export default function Journey() {
   const eduRef = useGsapReveal<HTMLDivElement>((container) => {
     gsap.fromTo(
       container.querySelectorAll(".edu-card"),
-      { y: 30, opacity: 0 },
+      { y: 40, opacity: 0, scale: 0.96 },
       {
         y: 0,
         opacity: 1,
-        stagger: 0.07,
-        duration: 0.8,
-        ease: "power3.out",
+        scale: 1,
+        stagger: 0.08,
+        ease: "power2.out",
         scrollTrigger: { 
           trigger: container, 
-          start: "top 85%", 
-          toggleActions: "play none none reverse" 
+          start: "top 92%", 
+          end: "top 68%",
+          scrub: 0.6,
         },
       }
     );
