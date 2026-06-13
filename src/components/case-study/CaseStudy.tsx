@@ -20,26 +20,38 @@ function MetaSidebar({ project }: { project: Project }) {
   ];
 
   return (
-    <aside className="lg:sticky lg:top-24 h-max">
-      <div className="bg-card border border-line rounded-[1.6rem] p-7 divide-y divide-line">
+    <aside className="h-max">
+      <div className="bg-white border border-line rounded-[1.6rem] p-7 divide-y divide-line/45 shadow-[0_4px_24px_rgba(43,33,24,0.01)]">
         {rows.map((row) => (
-          <div key={row.label} className="py-4 first:pt-0 last:pb-0">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-muted/80 mb-1.5">{row.label}</p>
+          <div key={row.label} className="py-4.5 first:pt-0 last:pb-0">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-muted/70 mb-2.5 font-bold">{row.label}</p>
             <p className="text-sm font-medium text-ink leading-snug">{row.value}</p>
           </div>
         ))}
       </div>
 
       {/* External links */}
-      <div className="mt-4 flex flex-col gap-3">
+      <div className="mt-5 flex flex-col gap-3.5">
+        {project.behanceUrl && (
+          <a
+            href={project.behanceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-[#0057ff] text-white text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-[#0047d4] transition-all duration-250 active:scale-[0.98] shadow-sm"
+          >
+            <span className="truncate">{project.behanceLabel || "Behance case study"}</span>
+            <span className="font-display font-black text-sm italic tracking-normal shrink-0">Bē</span>
+          </a>
+        )}
         {project.websiteUrl && (
           <a
             href={project.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-ink text-paper text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-accent transition-colors active:scale-95"
+            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-ink text-paper text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-accent hover:text-paper transition-all duration-250 active:scale-[0.98] shadow-sm"
           >
-            Live site <FiExternalLink size={14} />
+            <span>Live website</span>
+            <FiArrowUpRight size={14} className="shrink-0" />
           </a>
         )}
         {project.appStoreUrl && (
@@ -47,24 +59,10 @@ function MetaSidebar({ project }: { project: Project }) {
             href={project.appStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-bold uppercase tracking-[0.14em] hover:bg-[#2083FF] transition-colors active:scale-95"
+            className="w-full flex items-center justify-between gap-2 px-6 py-3.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-[#155cb8] transition-all duration-250 active:scale-[0.98] shadow-sm"
           >
-            Play Store <FaGooglePlay size={13} />
-          </a>
-        )}
-        {project.behanceUrl && (
-          <a
-            href={project.behanceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center justify-between gap-2 px-6 py-3.5 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] transition-colors active:scale-95 ${
-              project.behanceLabel
-                ? "bg-card border border-line text-ink hover:bg-accent hover:text-paper hover:border-accent"
-                : "bg-[#0057ff] text-white hover:bg-[#0046cc]"
-            }`}
-          >
-            <span className="truncate">{project.behanceLabel || "Behance case study"}</span>
-            {project.behanceLabel ? <FiLayers size={13} className="shrink-0" /> : <FaBehance size={13} className="shrink-0" />}
+            <span>Play Store App</span>
+            <FaGooglePlay size={12} className="shrink-0" />
           </a>
         )}
       </div>
@@ -186,9 +184,9 @@ export default function CaseStudy({ project }: { project: Project }) {
       </div>
 
       {/* ── Header ── */}
-      <header className="max-w-[80rem] mx-auto px-5 md:px-10 pt-16 md:pt-24 pb-12 md:pb-16">
+      <header className="max-w-[80rem] mx-auto px-5 md:px-10 pt-16 md:pt-24 pb-8">
         <ScrollReveal>
-          <div className="flex flex-wrap gap-2 mb-7">
+          <div className="flex flex-wrap gap-2 mb-6">
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent bg-accent-soft border border-accent/20 px-3 py-1.5 rounded-full">
               {project.categoryLabel}
             </span>
@@ -203,79 +201,88 @@ export default function CaseStudy({ project }: { project: Project }) {
                 </span>
               ))}
           </div>
-          <h1 className="font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[1.02] tracking-tight text-ink max-w-5xl mb-5">
+          <h1 className="font-display text-[clamp(2.6rem,7vw,5.2rem)] leading-[1.02] tracking-tight text-ink max-w-5xl mb-4">
             {project.title}
           </h1>
-          <p className="font-display italic text-xl md:text-3xl text-muted mb-7">{project.subtitle}</p>
-          <p className="text-base md:text-lg text-muted leading-relaxed max-w-2xl">{project.description}</p>
+          <p className="font-display italic text-xl md:text-3xl text-muted">{project.subtitle}</p>
         </ScrollReveal>
       </header>
 
-      {/* ── Hero media ── */}
-      <ScrollReveal>
-        <div className="max-w-[80rem] mx-auto px-5 md:px-10 mb-16 md:mb-24">
-          {project.video ? (
-            <VideoCover videoUrl={project.video} title={project.title} />
-          ) : (
-            <div className="w-full rounded-[1.8rem] overflow-hidden border border-line bg-cream">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={project.image} alt={project.title} className="w-full h-auto object-cover" />
-            </div>
-          )}
-        </div>
-      </ScrollReveal>
-
-      {/* ── Body: narrative + sticky meta ── */}
-      <div className="max-w-[80rem] mx-auto px-5 md:px-10 pb-24 md:pb-32">
-        <div className="grid lg:grid-cols-[1fr_18rem] gap-12 lg:gap-20">
-          {/* Narrative */}
-          <div className="order-2 lg:order-1 flex flex-col gap-20 md:gap-28 max-w-2xl">
-            <Chapter n="01" kicker="Problem & context" title="The challenge">
-              <p className="text-base md:text-lg text-muted leading-[1.85]">{project.challenge}</p>
-            </Chapter>
-
-            <Chapter n="02" kicker="Role & responsibilities" title="What I owned">
-              <p className="text-base md:text-lg text-muted leading-[1.85] mb-7">{project.responsibilities}</p>
-              <div className="flex flex-wrap gap-2">
-                {project.skills.map((s) => (
-                  <span
-                    key={s}
-                    className="text-[10px] uppercase tracking-[0.12em] px-3 py-1.5 rounded-full border border-line text-muted bg-card hover:border-accent/40 hover:text-accent transition-colors duration-300"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </Chapter>
-
-            <Chapter n="03" kicker="Research & insights" title="What I found">
-              <div className="border-t border-line">
-                {researchInsights.slice(0, 4).map((insight, i) => (
-                  <div key={i} className="flex gap-4 py-5 border-b border-line">
-                    <span className="font-mono text-[11px] text-accent shrink-0 mt-1">0{i + 1}</span>
-                    <p className="text-sm md:text-base text-ink/85 leading-relaxed">{insight}</p>
+      {/* ── Intro Columns (Mockup Layout) ── */}
+      <div className="max-w-[80rem] mx-auto px-5 md:px-10 mb-20 md:mb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_20rem] gap-10 lg:gap-16 items-start">
+          
+          {/* Left: Description & Hero Media */}
+          <div className="flex flex-col gap-6 md:gap-8 order-2 lg:order-1">
+            <ScrollReveal>
+              <p className="text-base md:text-lg text-muted leading-[1.75] max-w-3xl">
+                {project.description}
+              </p>
+            </ScrollReveal>
+            
+            <ScrollReveal>
+              <div className="w-full">
+                {project.video ? (
+                  <VideoCover videoUrl={project.video} title={project.title} />
+                ) : (
+                  <div className="w-full rounded-[2.2rem] overflow-hidden border border-line bg-cream shadow-[0_4px_24px_rgba(43,33,24,0.02)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={project.image} alt={project.title} className="w-full h-auto object-cover" />
                   </div>
-                ))}
+                )}
               </div>
-            </Chapter>
-
-            <Chapter n="04" kicker="Outcome & impact" title="The solution">
-              <p className="text-base md:text-lg text-muted leading-[1.85] mb-10">{project.solution}</p>
-              {project.results.length > 0 && (
-                <div className="grid grid-cols-2 gap-3">
-                  {project.results.map((r, i) => (
-                    <ResultStat key={i} text={r} />
-                  ))}
-                </div>
-              )}
-            </Chapter>
+            </ScrollReveal>
           </div>
 
-          {/* Sticky meta */}
-          <div className="order-1 lg:order-2">
+          {/* Right: Meta Card & CTAs */}
+          <div className="order-1 lg:order-2 lg:sticky lg:top-28">
             <MetaSidebar project={project} />
           </div>
+
         </div>
+      </div>
+
+      {/* ── Body: Centered narrative chapters ── */}
+      <div className="max-w-4xl mx-auto px-5 md:px-10 pb-24 md:pb-32 flex flex-col gap-20 md:gap-28">
+        <Chapter n="01" kicker="Problem & context" title="The challenge">
+          <p className="text-base md:text-lg text-muted leading-[1.85]">{project.challenge}</p>
+        </Chapter>
+
+        <Chapter n="02" kicker="Role & responsibilities" title="What I owned">
+          <p className="text-base md:text-lg text-muted leading-[1.85] mb-7">{project.responsibilities}</p>
+          <div className="flex flex-wrap gap-2">
+            {project.skills.map((s) => (
+              <span
+                key={s}
+                className="text-[10px] uppercase tracking-[0.12em] px-3.5 py-1.5 rounded-full border border-line text-muted bg-white hover:border-accent/40 hover:text-accent transition-colors duration-300 shadow-sm"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        </Chapter>
+
+        <Chapter n="03" kicker="Research & insights" title="What I found">
+          <div className="border-t border-line">
+            {researchInsights.slice(0, 4).map((insight, i) => (
+              <div key={i} className="flex gap-4 py-5 border-b border-line">
+                <span className="font-mono text-[11px] text-accent shrink-0 mt-1">0{i + 1}</span>
+                <p className="text-sm md:text-base text-ink/85 leading-relaxed">{insight}</p>
+              </div>
+            ))}
+          </div>
+        </Chapter>
+
+        <Chapter n="04" kicker="Outcome & impact" title="The solution">
+          <p className="text-base md:text-lg text-muted leading-[1.85] mb-10">{project.solution}</p>
+          {project.results.length > 0 && (
+            <div className="grid grid-cols-2 gap-3">
+              {project.results.map((r, i) => (
+                <ResultStat key={i} text={r} />
+              ))}
+            </div>
+          )}
+        </Chapter>
       </div>
 
       {/* ── Gallery ── */}
