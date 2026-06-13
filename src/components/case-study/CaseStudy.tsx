@@ -165,6 +165,200 @@ export default function CaseStudy({ project }: { project: Project }) {
     );
   });
 
+  if (isLogoShowcase) {
+    return (
+      <main className="bg-paper text-ink">
+        {/* ── Top bar ── */}
+        <div className="sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-line">
+          <div className="max-w-[85rem] mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-muted hover:text-ink transition-colors group"
+            >
+              <FiArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
+              All work
+            </Link>
+            <span className="text-[10px] uppercase tracking-[0.16em] text-muted/70">
+              Brand Archive · {String(project.id).padStart(2, "0")}
+            </span>
+          </div>
+        </div>
+
+        {/* ── Header ── */}
+        <header className="max-w-[85rem] mx-auto px-5 md:px-10 pt-20 md:pt-28 pb-12">
+          <ScrollReveal>
+            <div className="flex flex-wrap gap-2 mb-6">
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent bg-accent-soft border border-accent/20 px-3.5 py-1.5 rounded-full shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.55),inset_-1.5px_-1.5px_3.5px_rgba(232,89,12,0.1),0_4px_10px_rgba(232,89,12,0.03)]">
+                {project.categoryLabel}
+              </span>
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[10px] uppercase tracking-[0.15em] px-3.5 py-1.5 border border-line/50 text-muted bg-white rounded-full shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.04),0_4px_10px_rgba(43,33,24,0.02)]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <h1 className="font-display text-[clamp(2.8rem,7.5vw,5.8rem)] leading-[0.96] tracking-tight text-ink max-w-5xl mb-6">
+              {project.title}
+            </h1>
+            <p className="font-display italic text-xl md:text-3xl text-muted mb-8">{project.subtitle}</p>
+            <p className="text-base md:text-lg text-muted leading-[1.75] max-w-4xl mb-12">
+              A curated archive of custom marks and logotypes designed for agencies, startups, and brand transformations. Each emblem is built on geometric grids, balanced typography, and clean vector scalability.
+            </p>
+          </ScrollReveal>
+
+          {/* Project Details Banner */}
+          <ScrollReveal delay={0.1}>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-y border-line">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted/70 mb-2 font-bold">Role</p>
+                <p className="text-sm font-medium text-ink">{project.role}</p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted/70 mb-2 font-bold">Year</p>
+                <p className="text-sm font-medium text-ink">{project.year}</p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted/70 mb-2 font-bold">Core Tools</p>
+                <p className="text-sm font-medium text-ink">{project.tools.join(", ")}</p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted/70 mb-2 font-bold">Scope</p>
+                <p className="text-sm font-medium text-ink">13 Unique Brand Marks</p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </header>
+
+        {/* ── Brand Philosophy Section ── */}
+        <section className="max-w-[85rem] mx-auto px-5 md:px-10 pb-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-white rounded-2xl border border-line/50 p-6 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.04),0_4px_12px_rgba(43,33,24,0.02)]">
+              <span className="text-accent text-[11px] font-bold uppercase tracking-[0.16em]">01 / Concept First</span>
+              <h3 className="font-display text-lg text-ink mt-3 mb-2">Dual Meaning Geometry</h3>
+              <p className="text-xs text-muted leading-relaxed">Every mark combines two core brand concepts (e.g. monogram + utility symbol) into a single, cohesive, high-recall vector shape.</p>
+            </div>
+            <div className="bg-white rounded-2xl border border-line/50 p-6 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.04),0_4px_12px_rgba(43,33,24,0.02)]">
+              <span className="text-accent text-[11px] font-bold uppercase tracking-[0.16em]">02 / Grid Precision</span>
+              <h3 className="font-display text-lg text-ink mt-3 mb-2">Scale Resilient Paths</h3>
+              <p className="text-xs text-muted leading-relaxed">Engineered using precise geometric layouts, golden ratio alignments, and optical correction to scale from 16px favicons to billboards.</p>
+            </div>
+            <div className="bg-white rounded-2xl border border-line/50 p-6 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.04),0_4px_12px_rgba(43,33,24,0.02)]">
+              <span className="text-accent text-[11px] font-bold uppercase tracking-[0.16em]">03 / Custom Types</span>
+              <h3 className="font-display text-lg text-ink mt-3 mb-2">Tailored Typography</h3>
+              <p className="text-xs text-muted leading-relaxed">Logotypes are matched with bespoke letter adjustments, custom ligatures, and optical kerning to establish proprietary visual ownership.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Brand Logos Gallery Showcase ── */}
+        <section className="max-w-[85rem] mx-auto px-5 md:px-10 pb-28 md:pb-36">
+          <div className="flex items-end justify-between mb-10 border-b border-line pb-5">
+            <h2 className="font-display text-2xl md:text-3xl text-ink">The Design Archive</h2>
+            <span className="text-[11px] uppercase tracking-[0.14em] text-muted/70">
+              {project.gallery.length} Custom Marks · Click to expand
+            </span>
+          </div>
+
+          <div
+            ref={galleryRef}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+          >
+            {project.gallery.map((img, i) => {
+              const meta = logosMetadata[i];
+              if (!meta) return null;
+              return (
+                <div
+                  key={img}
+                  onClick={() => setLightbox(i)}
+                  className="gal-item group relative bg-white border border-line/55 rounded-[2rem] p-6 flex flex-col justify-between shadow-[inset_2px_2px_4.5px_rgba(255,255,255,0.9),inset_-2px_-2px_6px_rgba(43,33,24,0.04),0_6px_18px_rgba(43,33,24,0.02)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(43,33,24,0.06)] cursor-zoom-in"
+                >
+                  {/* Logo Image Area */}
+                  <div className="relative aspect-[16/11.5] w-full rounded-[1.2rem] bg-cream/45 border border-line/35 flex items-center justify-center p-8 md:p-10 mb-5 overflow-hidden transition-colors duration-500 group-hover:bg-[#2b2118]/5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img}
+                      alt={meta.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                    
+                    {/* Lightbox zoom icon trigger */}
+                    <span className="absolute inset-0 bg-ink/0 group-hover:bg-ink/15 transition-colors duration-500 flex items-center justify-center">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[9px] font-bold uppercase tracking-[0.14em] text-paper bg-ink/75 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
+                        Expand
+                      </span>
+                    </span>
+                  </div>
+
+                  {/* Logo Details Area */}
+                  <div className="px-1.5">
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <h3 className="font-display text-xl text-ink group-hover:text-accent transition-colors duration-300">
+                        {meta.name}
+                      </h3>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent/80 bg-accent-soft border border-accent/15 px-2.5 py-0.5 rounded-full">
+                        {meta.category}
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted leading-relaxed line-clamp-2">
+                      {meta.concept}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {lightbox !== null && (
+          <Lightbox images={project.gallery} startIndex={lightbox} onClose={() => setLightbox(null)} />
+        )}
+
+        {/* ── Related ── */}
+        {related.length > 0 && (
+          <div className="max-w-[85rem] mx-auto px-5 md:px-10 pb-24 md:pb-32">
+            <div className="flex items-end justify-between mb-12 border-t border-line pt-16">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted/80 mb-2">More work</p>
+                <h2 className="font-display text-3xl md:text-4xl tracking-tight text-ink">Keep exploring</h2>
+              </div>
+              <Link href="/work" className="hidden md:inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-muted hover:text-accent transition-colors">
+                View all <FiArrowUpRight size={13} />
+              </Link>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {related.map((rel) => (
+                <Link key={rel.id} href={`/work/${rel.slug}`} className="group block">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl mb-4 bg-cream border border-line">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={rel.image}
+                      alt={rel.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                    />
+                  </div>
+                  <p className="text-[9px] uppercase tracking-[0.14em] text-accent mb-1">{rel.category}</p>
+                  <h3 className="font-display text-lg text-ink group-hover:text-accent transition-colors leading-snug">
+                    {rel.title}
+                  </h3>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── Next ── */}
+        <NextProject next={next} />
+      </main>
+    );
+  }
+
   return (
     <main className="bg-paper text-ink">
       {/* ── Top bar ── */}
