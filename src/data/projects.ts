@@ -598,7 +598,7 @@ export const projects: Project[] = [
     ],
     year: "2025",
     role: "Visual & Identity Designer",
-    tools: ["Figma", "Adobe Illustrator", "Photoshop"],
+    tools: ["Figma", "Adobe Illustrator", "Photoshop", "CorelDraw"],
     challenge:
       "Creating memorable, scale-resilient, and concept-driven marks that represent a company's core values in a fraction of a second, across print and digital surfaces.",
     responsibilities:
