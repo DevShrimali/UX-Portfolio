@@ -273,41 +273,28 @@ export default function CaseStudy({ project }: { project: Project }) {
                 <div
                   key={img}
                   onClick={() => setLightbox(i)}
-                  className="gal-item group relative bg-white border border-line/55 rounded-[2rem] p-6 flex flex-col justify-between shadow-[inset_2px_2px_4.5px_rgba(255,255,255,0.9),inset_-2px_-2px_6px_rgba(43,33,24,0.04),0_6px_18px_rgba(43,33,24,0.02)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(43,33,24,0.06)] cursor-zoom-in"
+                  className="gal-item group relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-line/55 bg-cream shadow-[inset_2px_2px_4.5px_rgba(255,255,255,0.9),inset_-2px_-2px_6px_rgba(43,33,24,0.04),0_6px_18px_rgba(43,33,24,0.02)] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(43,33,24,0.08)] cursor-zoom-in"
                 >
-                  {/* Logo Image Area */}
-                  <div className="relative aspect-[16/11.5] w-full rounded-[1.2rem] bg-cream/45 border border-line/35 flex items-center justify-center p-8 md:p-10 mb-5 overflow-hidden transition-colors duration-500 group-hover:bg-[#2b2118]/5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={img}
-                      alt={meta.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
-                    
-                    {/* Lightbox zoom icon trigger */}
-                    <span className="absolute inset-0 bg-ink/0 group-hover:bg-ink/15 transition-colors duration-500 flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[9px] font-bold uppercase tracking-[0.14em] text-paper bg-ink/75 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
-                        Expand
-                      </span>
-                    </span>
-                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={img}
+                    alt={meta.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
 
-                  {/* Logo Details Area */}
-                  <div className="px-1.5">
-                    <div className="flex items-center justify-between gap-3 mb-2">
-                      <h3 className="font-display text-xl text-ink group-hover:text-accent transition-colors duration-300">
-                        {meta.name}
-                      </h3>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent/80 bg-accent-soft border border-accent/15 px-2.5 py-0.5 rounded-full">
-                        {meta.category}
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted leading-relaxed line-clamp-2">
-                      {meta.concept}
-                    </p>
-                  </div>
+                  {/* Dark overlay & info on hover */}
+                  <span className="absolute inset-0 bg-ink/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-paper bg-accent px-4 py-2 rounded-full shadow-md">
+                      Expand
+                    </span>
+                  </span>
+                  
+                  <span className="absolute bottom-0 inset-x-0 p-5 text-left bg-gradient-to-t from-ink/90 via-ink/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+                    <span className="block text-base font-bold text-paper leading-tight">{meta.name}</span>
+                    <span className="block text-[10px] uppercase tracking-[0.12em] text-accent mt-0.5 font-bold">{meta.category}</span>
+                  </span>
                 </div>
               );
             })}
