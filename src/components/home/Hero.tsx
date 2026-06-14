@@ -4,9 +4,12 @@ import gsap from "gsap";
 
 export default function Hero() {
   const wowRef = useRef<HTMLSpanElement>(null);
-  const bottomLeftRef = useRef<HTMLDivElement>(null);
   const bottomRightRef = useRef<HTMLDivElement>(null);
   const starRef = useRef<SVGSVGElement>(null);
+
+  const heroRef = useRef<HTMLDivElement>(null);
+  const filterTurbulenceRef = useRef<SVGFETurbulenceElement>(null);
+  const filterDisplacementRef = useRef<SVGFEDisplacementMapElement>(null);
 
   const wowText = "Empathize";
 
@@ -47,23 +50,7 @@ export default function Hero() {
     if (prefersReduced) return;
 
     // Bottom text entrance
-    const leftEls = bottomLeftRef.current?.children;
     const rightEls = bottomRightRef.current?.children;
-
-    if (leftEls) {
-      gsap.fromTo(
-        Array.from(leftEls),
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.2,
-          delay: 1.0,
-          duration: 1.2,
-          ease: "power3.out",
-        }
-      );
-    }
 
     if (rightEls) {
       gsap.fromTo(
@@ -95,17 +82,116 @@ export default function Hero() {
     return () => { tween.kill(); };
   }, []);
 
+  // Interactive liquid glass effect tracking
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const hero = heroRef.current;
+    const turb = filterTurbulenceRef.current;
+    const disp = filterDisplacementRef.current;
+    if (!hero || !turb || !disp) return;
+
+    const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    const currentScale = { val: 0 };
+    let animFrameId: number;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = hero.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      hero.style.setProperty("--mouse-x", `${x}px`);
+      hero.style.setProperty("--mouse-y", `${y}px`);
+
+      // Normalize mouse coordinates to [-1, 1] range
+      mouse.targetX = (x / rect.width) * 2 - 1;
+      mouse.targetY = (y / rect.height) * 2 - 1;
+    };
+
+    const handleMouseEnter = () => {
+      hero.style.setProperty("--overlay-opacity", "0.6");
+      gsap.killTweensOf(currentScale);
+      gsap.to(currentScale, {
+        val: 60, // Max liquid distortion scale on hover
+        duration: 1.5,
+        ease: "power2.out",
+      });
+    };
+
+    const handleMouseLeave = () => {
+      hero.style.setProperty("--overlay-opacity", "0");
+      gsap.killTweensOf(currentScale);
+      gsap.to(currentScale, {
+        val: 0,
+        duration: 1.8,
+        ease: "power2.inOut",
+      });
+      mouse.targetX = 0;
+      mouse.targetY = 0;
+    };
+
+    hero.addEventListener("mousemove", handleMouseMove);
+    hero.addEventListener("mouseenter", handleMouseEnter);
+    hero.addEventListener("mouseleave", handleMouseLeave);
+
+    // Continuous smooth animation loop
+    let frameCount = 0;
+    const updateFilter = () => {
+      frameCount += 0.02;
+
+      // Smooth lag interpolation for the mouse coordinates
+      mouse.x += (mouse.targetX - mouse.x) * 0.08;
+      mouse.y += (mouse.targetY - mouse.y) * 0.08;
+
+      // Apply the active scale value
+      disp.setAttribute("scale", currentScale.val.toString());
+
+      // Morph turbulence base frequencies for dynamic liquid wave appearance
+      const baseFreqX = 0.015 + mouse.x * 0.005 + Math.sin(frameCount * 0.2) * 0.002;
+      const baseFreqY = 0.02 + mouse.y * 0.008 + Math.cos(frameCount * 0.25) * 0.003;
+      turb.setAttribute("baseFrequency", `${baseFreqX} ${baseFreqY}`);
+
+      animFrameId = requestAnimationFrame(updateFilter);
+    };
+
+    animFrameId = requestAnimationFrame(updateFilter);
+
+    return () => {
+      hero.removeEventListener("mousemove", handleMouseMove);
+      hero.removeEventListener("mouseenter", handleMouseEnter);
+      hero.removeEventListener("mouseleave", handleMouseLeave);
+      cancelAnimationFrame(animFrameId);
+    };
+  }, []);
+
   return (
     <section
       id="welcome"
+      ref={heroRef}
       className="relative w-full min-h-[100svh] h-[100svh] overflow-hidden bg-surface animate-fade-in"
     >
       {/* Background image */}
-      <div className="absolute inset-0 z-[1]">
+      <div className="absolute inset-0 z-[1] overflow-hidden">
+        {/* Underlay: Clean normal background */}
         <img
           src="/bg.jpg"
           alt="Background"
           className="w-full h-full object-cover opacity-30"
+        />
+        {/* Overlay: Distorted background limited to mouse pointer area via CSS radial mask */}
+        <img
+          src="/bg.jpg"
+          alt="Background Distorted"
+          className="w-full h-full object-cover absolute inset-0 pointer-events-none scale-[1.08] transition-opacity duration-500 ease-out"
+          style={{
+            filter: "url(#liquid-water-filter)",
+            maskImage: "radial-gradient(circle 180px at var(--mouse-x, -9999px) var(--mouse-y, -9999px), black 0%, rgba(0,0,0,0.6) 50%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(circle 180px at var(--mouse-x, -9999px) var(--mouse-y, -9999px), black 0%, rgba(0,0,0,0.6) 50%, transparent 100%)",
+            opacity: "var(--overlay-opacity, 0)",
+          }}
         />
       </div>
 
@@ -204,12 +290,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom text */}
-      <div className="absolute bottom-0 inset-x-0 z-20 px-4 sm:px-6 md:px-8 pb-6 sm:pb-8 md:pb-12 flex flex-row justify-between items-end gap-2 md:gap-8">
-        <div ref={bottomLeftRef} className="max-w-[45%]">
-          <p className="text-[9px] sm:text-[10px] md:text-[12px] uppercase tracking-[0.25em] text-neutral-300">
-            Based in Ahmedabad,<br className="sm:hidden" /> Gujarat, India
-          </p>
-        </div>
+      <div className="absolute bottom-0 inset-x-0 z-20 px-4 sm:px-6 md:px-8 pb-6 sm:pb-8 md:pb-12 flex flex-row justify-end items-end gap-2 md:gap-8">
         <div ref={bottomRightRef} className="text-right">
           <div className="h-[1px] w-8 md:w-12 bg-white/30 mb-2 md:mb-4 ml-auto"></div>
           <p className="text-[10px] sm:text-base md:text-xl lg:text-[28px] font-light text-white">
@@ -220,6 +301,29 @@ export default function Hero() {
           </p>
         </div>
       </div>
+
+      {/* SVG Liquid Filter Definition */}
+      <svg className="absolute w-0 h-0 pointer-events-none opacity-0" aria-hidden="true">
+        <defs>
+          <filter id="liquid-water-filter" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence
+              ref={filterTurbulenceRef}
+              type="fractalNoise"
+              baseFrequency="0.015"
+              numOctaves="2"
+              result="noise"
+            />
+            <feDisplacementMap
+              ref={filterDisplacementRef}
+              in="SourceGraphic"
+              in2="noise"
+              scale="0"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
     </section>
   );
 }
