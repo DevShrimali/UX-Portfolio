@@ -624,6 +624,9 @@ export const categories = [
 ];
 
 export function getProject(slug: string) {
+  if (typeof slug !== "string" || !/^[a-z0-9-]+$/.test(slug)) {
+    return undefined;
+  }
   return projects.find((p) => p.slug === slug);
 }
 

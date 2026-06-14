@@ -79,7 +79,7 @@ export const experience = [
     current: false,
   },
   {
-    role: "Product Designer",
+    role: "Senior UI/UX Designer",
     company: "Konzept Solutions",
     dates: "Mar 2021 — Mar 2024",
     location: "Ahmedabad, Gujarat, India",

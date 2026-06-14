@@ -12,9 +12,10 @@ export default function VideoCover({ videoUrl, title }: { videoUrl: string; titl
     <div className="relative w-full aspect-video rounded-[1.8rem] overflow-hidden border border-line bg-ink group">
       {playing ? (
         <iframe
-          src={`${videoUrl}?autoplay=1&rel=0&modestbranding=1`}
+          src={`https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`}
           title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
           allowFullScreen
           className="absolute inset-0 w-full h-full"
         />

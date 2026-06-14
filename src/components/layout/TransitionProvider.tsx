@@ -33,20 +33,26 @@ export default function TransitionProvider({ children }: { children: React.React
   const [isTransitioning, setIsTransitioning] = useState(false);
   const pendingOpenRef = useRef(false);
   const routeLoadedRef = useRef(false);
+  const fallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const hasVisited = sessionStorage.getItem("hasVisited");
+    let t: ReturnType<typeof setTimeout> | null = null;
     if (!hasVisited) {
       // Deferred so the state update lands after the hydration paint,
       // avoiding a cascading render inside the effect body.
-      const t = setTimeout(() => setIsInitialLoading(true), 0);
-      return () => clearTimeout(t);
+      t = setTimeout(() => setIsInitialLoading(true), 0);
+    } else {
+      // Sync GSAP state with the CSS class transforms
+      if (topPanelRef.current && bottomPanelRef.current) {
+        gsap.set(topPanelRef.current, { yPercent: -100 });
+        gsap.set(bottomPanelRef.current, { yPercent: 100 });
+      }
     }
-    // Sync GSAP state with the CSS class transforms
-    if (topPanelRef.current && bottomPanelRef.current) {
-      gsap.set(topPanelRef.current, { yPercent: -100 });
-      gsap.set(bottomPanelRef.current, { yPercent: 100 });
-    }
+    return () => {
+      if (t) clearTimeout(t);
+      if (fallbackRef.current) clearTimeout(fallbackRef.current);
+    };
   }, []);
 
   function runInitialPreloader() {
@@ -144,18 +150,21 @@ export default function TransitionProvider({ children }: { children: React.React
         slideCurtainOpen();
       } else {
         // Fallback safety timeout: force open curtains after 1.5 seconds if loading hangs
-        const fallback = setTimeout(() => {
+        fallbackRef.current = setTimeout(() => {
           if (pendingOpenRef.current) {
             pendingOpenRef.current = false;
             slideCurtainOpen();
           }
         }, 1500);
-        return () => clearTimeout(fallback);
       }
     });
   }
 
   function slideCurtainOpen() {
+    if (fallbackRef.current) {
+      clearTimeout(fallbackRef.current);
+      fallbackRef.current = null;
+    }
     const tl = gsap.timeline();
     // Slide top and bottom curtain panels open
     tl.to(topPanelRef.current, {

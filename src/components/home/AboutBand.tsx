@@ -54,7 +54,7 @@ export default function AboutBand() {
           <ScrollReveal>
             <div className="relative">
               <ParallaxImage
-                src="/hero-bg.jpg"
+                src="/dp-1.png"
                 alt="Dev Shrimali at work"
                 className="aspect-[4/3] rounded-[2rem] border border-line"
               />
