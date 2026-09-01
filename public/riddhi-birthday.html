@@ -297,6 +297,19 @@
     padding: 80px 0 90px;
     background: linear-gradient(180deg, var(--paper) 0%, #f7e6db 50%, var(--paper) 100%);
     position: relative;
+    overflow: hidden;
+  }
+  .first-date-bg-blend {
+    position: absolute;
+    inset: 0;
+    background-image: url('/ridd/fir/IMG20240401111353.jpg');
+    background-size: cover;
+    background-position: center 35%;
+    opacity: 0.10;
+    filter: blur(1.5px) sepia(15%);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
   }
   .first-date-card-wrap {
     display: flex;
@@ -1004,7 +1017,8 @@
 
   <!-- 2.5 FIRST DATE SECTION -->
   <section class="first-date-sec" id="firstDate">
-    <div class="inner" style="text-align: center;">
+    <div class="first-date-bg-blend"></div>
+    <div class="inner" style="text-align: center; position: relative; z-index: 2;">
       <div class="ornament"><span class="rule"></span><span class="pip">&#10086;</span><span class="rule"></span></div>
       <div style="margin-top:34px;">
         <p class="kicker">where it all began</p>
@@ -1397,21 +1411,29 @@ function initDynamicPhotos() {
     if (shuffledPhotos[0]) promiseImg.src = shuffledPhotos[0];
   }
 
-  // Populate Horizontal Gallery Track
+  // Populate Horizontal Gallery Track with 2x Duplicate Set for TRUE INFINITE LOOP
   const collageGrid = document.getElementById('collageGrid');
   if (!collageGrid) return;
   collageGrid.className = 'fav-gallery-track';
   collageGrid.innerHTML = '';
 
-  const galleryPhotos = shuffleArray(riddPhotos);
+  const singleGallery = shuffleArray(riddPhotos);
+  const infiniteGallery = [...singleGallery, ...singleGallery]; // Duplicate set for infinite loop
 
-  galleryPhotos.forEach((imgSrc, idx) => {
-    const msg = shuffledMessages[idx % shuffledMessages.length];
-    const cap = shuffledCaptions[idx % shuffledCaptions.length];
+  infiniteGallery.forEach((imgSrc, idx) => {
+    const originalIdx = idx % singleGallery.length;
+    const msg = shuffledMessages[originalIdx % shuffledMessages.length];
+    const cap = shuffledCaptions[originalIdx % shuffledCaptions.length];
 
     const card = document.createElement('div');
     card.className = 'fav-gallery-card';
-    card.onclick = function() { note(this, msg); };
+    card.setAttribute('data-index', originalIdx);
+    card.onclick = function(e) {
+      if (isDragMoved) {
+        return;
+      }
+      note(this, msg);
+    };
 
     card.innerHTML = `
       <div class="tape-strip"></div>
@@ -1419,7 +1441,7 @@ function initDynamicPhotos() {
         <img src="${imgSrc}" alt="" loading="lazy" onerror="this.src='/ridd/main/1.jpg'">
       </div>
       <div class="fav-gallery-caption">
-        <span class="fav-pill">♥ Memory #${idx + 1}</span>
+        <span class="fav-pill">♥ Memory #${originalIdx + 1}</span>
         <span class="fav-line">${cap}</span>
       </div>
     `;
@@ -1427,7 +1449,73 @@ function initDynamicPhotos() {
     collageGrid.appendChild(card);
   });
 
+  initDragToScroll();
   startGalleryAutoScroll();
+}
+
+/* ---------- Mouse Drag-to-Scroll + Infinite Loop Engine ---------- */
+let isDraggingTrack = false;
+let dragStartX = 0;
+let dragScrollStart = 0;
+let isDragMoved = false;
+
+function initDragToScroll() {
+  const trackWrap = document.getElementById('favGalleryTrack');
+  if (!trackWrap) return;
+
+  trackWrap.style.cursor = 'grab';
+
+  trackWrap.addEventListener('mousedown', (e) => {
+    isDraggingTrack = true;
+    isDragMoved = false;
+    pauseAutoScroll();
+    dragStartX = e.pageX - trackWrap.offsetLeft;
+    dragScrollStart = trackWrap.scrollLeft;
+    trackWrap.style.cursor = 'grabbing';
+    trackWrap.style.scrollBehavior = 'auto'; // Disable smooth scroll during drag
+  });
+
+  trackWrap.addEventListener('mouseleave', () => {
+    if (isDraggingTrack) {
+      isDraggingTrack = false;
+      trackWrap.style.cursor = 'grab';
+      trackWrap.style.scrollBehavior = 'smooth';
+      resumeAutoScroll();
+    }
+  });
+
+  trackWrap.addEventListener('mouseup', () => {
+    if (isDraggingTrack) {
+      isDraggingTrack = false;
+      trackWrap.style.cursor = 'grab';
+      trackWrap.style.scrollBehavior = 'smooth';
+      resumeAutoScroll();
+    }
+  });
+
+  trackWrap.addEventListener('mousemove', (e) => {
+    if (!isDraggingTrack) return;
+    e.preventDefault();
+    const x = e.pageX - trackWrap.offsetLeft;
+    const walk = (x - dragStartX) * 1.5;
+    if (Math.abs(walk) > 6) {
+      isDragMoved = true;
+    }
+    trackWrap.scrollLeft = dragScrollStart - walk;
+    checkInfiniteLoopBoundary(trackWrap);
+  });
+}
+
+function checkInfiniteLoopBoundary(trackWrap) {
+  if (!trackWrap) return;
+  const halfWidth = trackWrap.scrollWidth / 2;
+  if (halfWidth <= 0) return;
+
+  if (trackWrap.scrollLeft >= halfWidth * 1.3) {
+    trackWrap.scrollLeft -= halfWidth;
+  } else if (trackWrap.scrollLeft <= 5) {
+    trackWrap.scrollLeft += halfWidth;
+  }
 }
 
 let isGalleryPaused = false;
@@ -1440,20 +1528,21 @@ function startGalleryAutoScroll() {
   if (autoScrollTimer) clearInterval(autoScrollTimer);
 
   autoScrollTimer = setInterval(() => {
-    if (isGalleryPaused) return;
+    if (isGalleryPaused || isDraggingTrack) return;
+
+    checkInfiniteLoopBoundary(trackWrap);
 
     const cards = Array.from(trackWrap.querySelectorAll('.fav-gallery-card'));
     if (cards.length === 0) return;
 
     const currentScroll = trackWrap.scrollLeft;
-    // Find next card whose offsetLeft is strictly greater than current scroll position
     const nextCard = cards.find(card => card.offsetLeft > currentScroll + 20);
 
     if (nextCard) {
       trackWrap.scrollTo({ left: nextCard.offsetLeft - 32, behavior: 'smooth' });
     } else {
-      // Loop back smoothly to first card
-      trackWrap.scrollTo({ left: 0, behavior: 'smooth' });
+      const halfWidth = trackWrap.scrollWidth / 2;
+      trackWrap.scrollTo({ left: trackWrap.scrollLeft - halfWidth, behavior: 'auto' });
     }
   }, 3000);
 }
@@ -1465,6 +1554,8 @@ function scrollGallery(direction) {
   const trackWrap = document.getElementById('favGalleryTrack');
   if (!trackWrap) return;
 
+  checkInfiniteLoopBoundary(trackWrap);
+
   const cards = Array.from(trackWrap.querySelectorAll('.fav-gallery-card'));
   if (cards.length === 0) return;
 
@@ -1474,18 +1565,12 @@ function scrollGallery(direction) {
     const nextCard = cards.find(card => card.offsetLeft > currentScroll + 20);
     if (nextCard) {
       trackWrap.scrollTo({ left: nextCard.offsetLeft - 32, behavior: 'smooth' });
-    } else {
-      trackWrap.scrollTo({ left: 0, behavior: 'smooth' });
     }
   } else {
-    // Scroll backward one card
     const prevCards = cards.filter(card => card.offsetLeft < currentScroll - 20);
     if (prevCards.length > 0) {
       const prevCard = prevCards[prevCards.length - 1];
       trackWrap.scrollTo({ left: prevCard.offsetLeft - 32, behavior: 'smooth' });
-    } else {
-      const lastCard = cards[cards.length - 1];
-      trackWrap.scrollTo({ left: lastCard.offsetLeft - 32, behavior: 'smooth' });
     }
   }
 }
