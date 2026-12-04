@@ -18,7 +18,7 @@ export const identity = {
   role: "Senior Product Designer",
   location: "Ahmedabad, Gujarat, India",
   email: "devloper.ds@gmail.com",
-  resumeUrl: "/Dev_Shrimali_March_2026.pdf",
+  resumeUrl: "/Dev_Shrimali_December_2026.pdf",
   yearsOfExperience: "7+",
 };
 
