@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 import CaseStudy from "@/components/case-study/CaseStudy";
 import { getProject, projects } from "@/data/projects";
 
@@ -27,6 +28,18 @@ export async function generateMetadata({
       title: `${project.title} — ${project.subtitle}`,
       description: project.description,
       type: "article",
+      images: [
+        {
+          url: project.image,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${project.subtitle}`,
+      description: project.description,
+      images: [project.image],
     },
   };
 }
@@ -44,6 +57,7 @@ export default async function CaseStudyPage({
     <SmoothScroll>
       <Header />
       <CaseStudy project={project} />
+      <Footer />
     </SmoothScroll>
   );
 }

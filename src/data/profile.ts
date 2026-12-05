@@ -20,19 +20,8 @@ export const identity = {
   email: "devloper.ds@gmail.com",
   resumeUrl: "/Dev_Shrimali_December_2026.pdf",
   yearsOfExperience: "7+",
+  lastUpdated: "Dec 6, 2026",
 };
-
-export const heroSkills = {
-  inner: ["UX Research", "Wireframing", "UI Design", "Prototyping"],
-  outer: ["Design Systems", "Information Architecture", "Interaction Design", "Dev Handoff", "User Flows", "Usability Testing"],
-};
-
-export const stats = [
-  { value: "7+", label: "Years of design" },
-  { value: "19", label: "Case studies" },
-  { value: "5", label: "Industries" },
-  { value: "13", label: "Brand identities" },
-];
 
 export const capabilities = [
   {
@@ -65,15 +54,15 @@ export const experience = [
   {
     role: "Senior Product Designer",
     company: "HoomanX Technologies",
-    dates: "Feb 2026 — Present",
+    dates: "May 2026 — Present",
     location: "Ahmedabad, Gujarat, India",
-    skills: "Product Strategy, User Research, Design Systems, Interaction Design, Prototyping",
+    skills: "Product Strategy, DevOps & Security UX, AI Products, Design Systems, Interaction Design",
     current: true,
   },
   {
     role: "Senior UI/UX Designer",
     company: "EnlightVision Technologies Private Limited",
-    dates: "Aug 2024 — Feb 2026",
+    dates: "Aug 2024 — Mar 2026",
     location: "Ahmedabad, Gujarat, India",
     skills: "User Research, Communication & Collaboration, Visual Design, Interaction Design, Prototyping",
     current: false,
@@ -106,40 +95,46 @@ export const experience = [
 
 export const education = [
   {
-    course: "Bachelor of Technology - BTech, Computer Science",
-    institution: "U.V. Patel College of Engineering",
-    dates: "2016 - 2018",
-    details: "",
+    course: "Bachelor of Technology (B.Tech), Computer Science",
+    institution: "Ganpat University — U.V. Patel College of Engineering",
+    dates: "2016 — 2018",
+    details: "Mehsana, Gujarat",
   },
   {
-    course: "High School Diploma, Computer Science",
-    institution: "Tolani Foundation, Gandhidham Polytechnic(SFI) 653",
-    dates: "2011 - 2015",
+    course: "Diploma in Computer Science",
+    institution: "Tolani Foundation, Gandhidham Polytechnic",
+    dates: "2011 — 2015",
     details: "Grade: A. Built a Tic Tac Toe Game (C#) and a static website (ASP.NET) in the final year.",
+  },
+  {
+    course: "Google UX Design Professional Certificate",
+    institution: "Google",
+    dates: "Certification",
+    details: "End-to-end UX process: user research, wireframing, prototyping, usability studies, and responsive design.",
+  },
+  {
+    course: "Accessibility for UX Designers (WCAG)",
+    institution: "Interaction Design Foundation (IxDF)",
+    dates: "Certification",
+    details: "WCAG 2.1 AA compliance, accessible color & typography, keyboard navigation, and inclusive interaction patterns.",
+  },
+  {
+    course: "Design Systems for Product Designers",
+    institution: "Interaction Design Foundation (IxDF)",
+    dates: "Certification",
+    details: "Scalable component libraries, design tokens, documentation, and engineering handoff governance.",
+  },
+  {
+    course: "UX Research Fundamentals",
+    institution: "Interaction Design Foundation (IxDF)",
+    dates: "Certification",
+    details: "User interviews, empathy mapping, usability testing, and translating qualitative research into product strategy.",
   },
   {
     course: "UI & UX Assessment",
     institution: "LearnTube.ai",
     dates: "Aug 2024",
     details: "Visual / UI Design & Interaction, Figma, Wireframing & Prototyping, UX Research.",
-  },
-  {
-    course: "Learn Illustrator CC",
-    institution: "LearnTube.ai",
-    dates: "Aug 2024",
-    details: "Adobe Illustrator, Vector Graphics, Illustration.",
-  },
-  {
-    course: "UX UI Process & Adobe XD",
-    institution: "Udemy",
-    dates: "Nov 2020",
-    details: "Visual / UI Design & Interaction, Wireframing & Prototyping, Adobe XD, UX Research.",
-  },
-  {
-    course: "Zero To Mastery : Web Developer",
-    institution: "Zero To Mastery Academy",
-    dates: "Sep 2020",
-    details: "Design Thinking, User Research, HTML5, GitHub, React.js.",
   },
 ];
 

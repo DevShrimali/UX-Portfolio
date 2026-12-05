@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import gsap from "gsap";
-import { FiArrowUpRight } from "react-icons/fi";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Button from "@/components/ui/Button";
+import Badge from "@/components/ui/Badge";
+import ArrowCircle from "@/components/ui/ArrowCircle";
+import ProjectMediaBadges from "@/components/media/ProjectMediaBadges";
 import { useGsapReveal } from "@/hooks/useGsapReveal";
 import { featuredProjects, getYtId, ytThumb } from "@/data/projects";
 
@@ -63,7 +65,7 @@ export default function WorkIndex() {
               className="work-card group block"
             >
               {/* Image Container with precise aspect ratio */}
-              <div className="relative aspect-[16/10.5] w-full rounded-[1.8rem] overflow-hidden border border-line bg-cream shadow-[0_4px_24px_rgba(43,33,24,0.02)] group-hover:shadow-[0_24px_48px_rgba(43,33,24,0.05)] transition-all duration-500 ease-out">
+              <div className="relative aspect-[16/10.5] w-full rounded-3xl overflow-hidden border border-line bg-cream shadow-card group-hover:shadow-card-hover transition-all duration-500 ease-out">
                 {/* project image */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -73,14 +75,15 @@ export default function WorkIndex() {
                   decoding="async"
                   className="absolute inset-0 w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
                 />
-                
+
                 {/* Category badge overlaid on top */}
-                <div className="absolute top-5 left-5 pointer-events-none">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent bg-paper/95 backdrop-blur px-3.5 py-1.5 rounded-full border border-line/45 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.05),0_4px_10px_rgba(43,33,24,0.02)]">
-                    {project.category}
-                  </span>
+                <div className="absolute top-4 left-4 pointer-events-none">
+                  <Badge variant="paper">{project.category}</Badge>
                 </div>
-                
+
+                {/* Content type indicators (full case study, images, video) */}
+                <ProjectMediaBadges project={project} />
+
                 {/* Hover overlay graphic */}
                 <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               </div>
@@ -88,18 +91,15 @@ export default function WorkIndex() {
               {/* Text metadata below the card image */}
               <div className="mt-6 flex justify-between items-start gap-4 px-2">
                 <div>
-                  <h3 className="font-display text-2xl md:text-3xl text-ink group-hover:text-accent transition-colors duration-300 leading-tight">
+                  <h3 className="font-display text-2xl md:text-3xl text-ink group-hover:text-accent-text transition-colors duration-300 leading-tight">
                     {project.title}
                   </h3>
                   <p className="text-muted text-sm leading-relaxed mt-2.5 max-w-md">
                     {project.subtitle}
                   </p>
                 </div>
-                
-                {/* Action button icon */}
-                <span className="w-11 h-11 rounded-full border border-line bg-white flex items-center justify-center text-ink shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.85),inset_-1.5px_-1.5px_4px_rgba(43,33,24,0.06),0_4px_12px_rgba(43,33,24,0.02)] group-hover:bg-accent group-hover:border-accent/0 group-hover:text-paper group-hover:rotate-45 group-hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.45),inset_-2px_-2px_6px_rgba(0,0,0,0.25),0_8px_16px_rgba(232,89,12,0.22)] transition-all duration-300 shrink-0 mt-1">
-                  <FiArrowUpRight size={18} />
-                </span>
+
+                <ArrowCircle size="sm" className="mt-1" />
               </div>
             </Link>
           ))}

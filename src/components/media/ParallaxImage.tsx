@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGsapReveal } from "@/hooks/useGsapReveal";
 
@@ -12,10 +13,10 @@ export default function ParallaxImage({
   className?: string;
 }) {
   const containerRef = useGsapReveal<HTMLDivElement>((container) => {
-    const img = container.querySelector("img");
-    if (!img) return;
+    const inner = container.querySelector(".parallax-inner");
+    if (!inner) return;
     gsap.fromTo(
-      img,
+      inner,
       { yPercent: -15 },
       {
         yPercent: 15,
@@ -32,14 +33,18 @@ export default function ParallaxImage({
 
   return (
     <div ref={containerRef} className={`overflow-hidden relative ${className}`}>
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        className="w-full h-[130%] object-cover absolute top-0 left-0"
+      <div
+        className="parallax-inner w-full h-[130%] absolute top-0 left-0"
         style={{ willChange: "transform" }}
-      />
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 45vw"
+          className="object-cover"
+        />
+      </div>
     </div>
   );
 }

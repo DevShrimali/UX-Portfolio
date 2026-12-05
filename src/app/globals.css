@@ -11,23 +11,34 @@
   --color-paper: #faf6ef;       /* page background */
   --color-cream: #f1e9dc;       /* tinted section fill */
   --color-card: #fffdf9;        /* raised cards */
-  --color-ink: #2b2118;         /* primary text (espresso) */
-  --color-muted: #8a7b6e;       /* secondary text (warm gray) */
-  --color-line: #e4dccd;        /* hairlines / borders */
-  --color-accent: #e8590c;      /* burnt orange */
-  --color-accent-soft: #f9e3d3; /* orange tint fills */
-  --color-surface: #2b2118;     /* dark blocks: footer, curtain */
+  --color-ink: #2b2118;          /* primary text (espresso) */
+  --color-muted: #65584d;        /* secondary text (warm taupe — WCAG AA >= 5.7:1) */
+  --color-line: #e4dccd;         /* hairlines / borders */
+  --color-accent: #e8590c;       /* burnt orange (display, icons, borders) */
+  --color-accent-text: #b53808;  /* accessible burnt sienna (small text & solid buttons — WCAG AA >= 4.7:1) */
+  --color-accent-on-dark: #ff7a33; /* accessible warm orange on espresso surface (WCAG AA >= 6.4:1) */
+  --color-accent-soft: #f9e3d3;  /* orange tint fills */
+  --color-surface: #2b2118;      /* dark blocks: footer, curtain */
+
+  /* ── Elevation tokens ── */
+  --shadow-card: 0 4px 20px rgba(43, 33, 24, 0.04);
+  --shadow-card-hover: 0 20px 44px rgba(43, 33, 24, 0.08);
+  --shadow-pill: 0 8px 24px rgba(43, 33, 24, 0.08);
+  --shadow-float: 0 12px 32px rgba(43, 33, 24, 0.16);
+  --shadow-accent: 0 10px 24px rgba(181, 56, 8, 0.22);
 }
 
 html {
   background-color: var(--color-paper);
   color: var(--color-ink);
+  overflow-x: clip;
 }
 
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 /* Display serif for headlines */

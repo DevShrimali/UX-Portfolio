@@ -13,12 +13,14 @@ export default function Home() {
   return (
     <SmoothScroll>
       <Header />
-      <Hero />
-      <WorkIndex />
-      <Capabilities />
-      <Marquee words={marqueeWords} />
-      <Journey />
-      <AboutBand />
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <Hero />
+        <WorkIndex />
+        <Capabilities />
+        <Marquee words={marqueeWords} />
+        <Journey />
+        <AboutBand />
+      </main>
       <Footer />
     </SmoothScroll>
   );

@@ -28,9 +28,10 @@ const playball = Playball({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://devux.in"),
   title: "Dev Shrimali — Senior Product Designer | devux.in",
   description:
-    "Portfolio of Dev Shrimali, a Senior Product Designer with 7 years of experience crafting digital products across Fintech, Healthcare, and SaaS.",
+    "Portfolio of Dev Shrimali, a Senior Product Designer with 7+ years of experience crafting digital products across Fintech, Healthcare, and SaaS.",
   keywords: [
     "Product Designer",
     "Dev Shrimali",
@@ -47,9 +48,24 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dev Shrimali — Senior Product Designer",
     description:
-      "7 years designing intuitive digital products across Fintech, Healthcare, and SaaS.",
+      "7+ years designing intuitive digital products across Fintech, Healthcare, and SaaS.",
     type: "website",
     url: "https://devux.in",
+    images: [
+      {
+        url: "/dp-1.png",
+        width: 1200,
+        height: 1200,
+        alt: "Dev Shrimali — Senior Product Designer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dev Shrimali — Senior Product Designer",
+    description:
+      "7+ years designing intuitive digital products across Fintech, Healthcare, and SaaS.",
+    images: ["/dp-1.png"],
   },
 };
 

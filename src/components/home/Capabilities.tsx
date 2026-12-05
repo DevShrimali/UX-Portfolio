@@ -1,4 +1,5 @@
 import SectionHeading from "@/components/ui/SectionHeading";
+import Badge from "@/components/ui/Badge";
 import { capabilities } from "@/data/profile";
 
 function renderSVG(num: string) {
@@ -23,7 +24,7 @@ function renderSVG(num: string) {
             d="M 72 25 L 75 32 L 82 35 L 75 38 L 72 45 L 69 38 L 62 35 L 69 32 Z"
             fill="currentColor"
             stroke="none"
-            className="opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 ease-out"
+            className="opacity-0 scale-75 origin-[72px_35px] group-hover/card:opacity-100 group-hover/card:scale-100 transition-all duration-500 ease-out"
           />
         </svg>
       );
@@ -38,9 +39,30 @@ function renderSVG(num: string) {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <rect x="40" y="15" width="20" height="16" rx="3" />
-          <rect x="15" y="65" width="20" height="16" rx="3" />
-          <rect x="65" y="65" width="20" height="16" rx="3" />
+          <rect
+            x="40"
+            y="15"
+            width="20"
+            height="16"
+            rx="3"
+            className="group-hover/card:-translate-y-0.5 transition-transform duration-300 ease-out"
+          />
+          <rect
+            x="15"
+            y="65"
+            width="20"
+            height="16"
+            rx="3"
+            className="group-hover/card:-translate-x-0.5 group-hover/card:translate-y-0.5 transition-transform duration-300 ease-out"
+          />
+          <rect
+            x="65"
+            y="65"
+            width="20"
+            height="16"
+            rx="3"
+            className="group-hover/card:translate-x-0.5 group-hover/card:translate-y-0.5 transition-transform duration-300 ease-out"
+          />
           <path d="M 50 31 L 50 48 L 25 48 L 25 65" />
           <path d="M 50 48 L 75 48 L 75 65" />
           <path d="M 21 61 L 25 65 L 29 61" />
@@ -66,11 +88,13 @@ function renderSVG(num: string) {
           <path d="M 30 65 C 45 40, 55 40, 70 65" />
           <rect x="27" y="62" width="6" height="6" fill="var(--color-paper)" />
           <rect x="67" y="62" width="6" height="6" fill="var(--color-paper)" />
-          <rect x="47" y="49" width="6" height="6" fill="currentColor" />
-          <line x1="50" y1="52" x2="35" y2="52" />
-          <circle cx="35" cy="52" r="2" fill="currentColor" stroke="none" />
-          <line x1="50" y1="52" x2="65" y2="52" />
-          <circle cx="65" cy="52" r="2" fill="currentColor" stroke="none" />
+          <g className="origin-[50px_52px] group-hover/card:-rotate-12 transition-transform duration-500 ease-out">
+            <rect x="47" y="49" width="6" height="6" fill="currentColor" />
+            <line x1="50" y1="52" x2="35" y2="52" />
+            <circle cx="35" cy="52" r="2" fill="currentColor" stroke="none" />
+            <line x1="50" y1="52" x2="65" y2="52" />
+            <circle cx="65" cy="52" r="2" fill="currentColor" stroke="none" />
+          </g>
         </svg>
       );
     case "04":
@@ -107,9 +131,9 @@ function renderSVG(num: string) {
  */
 export default function Capabilities() {
   return (
-    <section id="capabilities" className="bg-cream rounded-[2.5rem] mx-3 md:mx-6 py-24 md:py-32 mb-12 md:mb-16">
-      <div className="max-w-[80rem] mx-auto px-5 md:px-10">
-        <div className="max-w-2xl mb-16 md:mb-24">
+    <section id="capabilities" className="bg-cream rounded-3xl md:rounded-[2.5rem] mx-2 sm:mx-3 md:mx-6 py-20 md:py-32 mb-12 md:mb-16">
+      <div className="max-w-[80rem] mx-auto px-4 sm:px-5 md:px-10">
+        <div className="max-w-2xl mb-12 md:mb-24">
           <SectionHeading
             eyebrow="Capabilities"
             title="What I bring to a product team"
@@ -117,23 +141,23 @@ export default function Capabilities() {
           />
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-5 md:gap-6">
           {capabilities.map((cap, i) => (
             <div
               key={cap.num}
-              className="sticky"
+              className="md:sticky"
               style={{ top: `${6 + i * 1.25}rem` }}
             >
-              <div className="group/card bg-card border border-line/65 rounded-[2rem] p-7 md:p-12 shadow-[inset_2.5px_2.5px_5px_rgba(255,255,255,0.95),inset_-2.5px_-2.5px_6px_rgba(43,33,24,0.04),0_6px_20px_rgba(43,33,24,0.015)] hover:shadow-[inset_3.5px_3.5px_6px_rgba(255,255,255,0.95),inset_-3.5px_-3.5px_8px_rgba(43,33,24,0.06),0_20px_40px_rgba(43,33,24,0.04)] hover:-translate-y-1 transition-all duration-500 ease-out">
+              <div className="group/card bg-card border border-line rounded-3xl p-5 sm:p-7 md:p-12 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-500 ease-out">
                 <div className="grid grid-cols-1 lg:grid-cols-[5rem_1fr_9rem_auto] gap-6 lg:gap-10 items-center">
                   {/* Number column */}
-                  <span className="font-mono text-sm text-accent hidden lg:block">{cap.num}</span>
+                  <span className="font-mono text-sm font-semibold text-accent-text hidden lg:block">{cap.num}</span>
 
                   {/* Main content + mobile layout */}
                   <div className="flex flex-col sm:flex-row gap-6 items-start justify-between lg:contents">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-4">
-                        <span className="font-mono text-sm text-accent lg:hidden">{cap.num}</span>
+                        <span className="font-mono text-sm font-semibold text-accent-text lg:hidden">{cap.num}</span>
                         <h3 className="font-display text-2xl md:text-4xl text-ink">
                           {cap.title}
                         </h3>
@@ -145,7 +169,7 @@ export default function Capabilities() {
 
                     {/* SVG column */}
                     <div className="shrink-0 flex items-center justify-center">
-                      <div className="flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-white border border-line/60 p-3 shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3.5px_rgba(43,33,24,0.04),0_4px_12px_rgba(43,33,24,0.015)] group-hover/card:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.95),inset_-2px_-2px_5px_rgba(43,33,24,0.05),0_10px_20px_rgba(43,33,24,0.03)] group-hover/card:border-accent/15 transition-all duration-500 ease-out">
+                      <div className="flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-paper border border-line p-3 shadow-card group-hover/card:border-accent-text/25 transition-all duration-500 ease-out">
                         {renderSVG(cap.num)}
                       </div>
                     </div>
@@ -154,11 +178,13 @@ export default function Capabilities() {
                   {/* Tags list */}
                   <ul className="flex lg:flex-col flex-wrap gap-2 lg:gap-2.5 lg:pt-1">
                     {cap.points.map((point) => (
-                      <li
-                        key={point}
-                        className="text-[10px] md:text-[11px] font-medium uppercase tracking-[0.12em] text-muted bg-white/70 border border-line/50 rounded-full px-3.5 py-1.5 whitespace-nowrap shadow-[inset_1px_1px_2px_rgba(255,255,255,0.95),inset_-1px_-1px_2.5px_rgba(43,33,24,0.03)] transition-all duration-350 hover:bg-accent-soft hover:border-accent/20 hover:text-accent hover:shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.7),inset_-1.5px_-1.5px_3px_rgba(232,89,12,0.05),0_4px_10px_rgba(232,89,12,0.03)] group-hover/card:bg-white group-hover/card:border-line/70 group-hover/card:shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.95),inset_-1.5px_-1.5px_3px_rgba(43,33,24,0.05),0_4px_10px_rgba(43,33,24,0.02)] cursor-default"
-                      >
-                        {point}
+                      <li key={point}>
+                        <Badge
+                          variant="neutral"
+                          className="transition-colors duration-300 hover:bg-accent-soft hover:border-accent-text/25 hover:text-accent-text cursor-default"
+                        >
+                          {point}
+                        </Badge>
                       </li>
                     ))}
                   </ul>

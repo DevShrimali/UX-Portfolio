@@ -28,7 +28,23 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "img.youtube.com",
+      },
+    ],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/work/event-ticket-booking",
+        destination: "/work/flight-ticket-booking",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

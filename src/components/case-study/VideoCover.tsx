@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
+import { LuPlay } from "react-icons/lu";
 import { getYtId, ytThumb } from "@/data/projects";
+import Badge from "@/components/ui/Badge";
 
 /** Click-to-play YouTube cover with a custom play button. */
 export default function VideoCover({ videoUrl, title }: { videoUrl: string; title: string }) {
@@ -9,7 +11,7 @@ export default function VideoCover({ videoUrl, title }: { videoUrl: string; titl
   const thumbnail = ytThumb(videoId);
 
   return (
-    <div className="relative w-full aspect-video rounded-[1.8rem] overflow-hidden border border-line bg-ink group">
+    <div className="relative w-full aspect-video rounded-3xl overflow-hidden border border-line bg-ink group shadow-card">
       {playing ? (
         <iframe
           src={`https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`}
@@ -29,23 +31,22 @@ export default function VideoCover({ videoUrl, title }: { videoUrl: string; titl
           />
           <div className="absolute inset-0 bg-ink/35 group-hover:bg-ink/25 transition-colors duration-300" />
           <button
+            type="button"
             onClick={() => setPlaying(true)}
-            className="absolute inset-0 flex items-center justify-center"
-            aria-label="Play video"
+            className="absolute inset-0 flex items-center justify-center cursor-pointer"
+            aria-label={`Play ${title} walkthrough video`}
           >
-            <span className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-paper flex items-center justify-center shadow-[0_18px_40px_rgba(43,33,24,0.35)] transition-all duration-300 group-hover:scale-110 group-hover:bg-accent">
-              <svg
-                viewBox="0 0 24 24"
-                className="w-6 h-6 md:w-7 md:h-7 fill-ink ml-1 group-hover:fill-paper transition-colors"
-                aria-hidden
-              >
-                <path d="M8 5v14l11-7z" />
-              </svg>
+            <span className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-paper flex items-center justify-center shadow-float transition-all duration-300 group-hover:scale-110 group-hover:bg-accent-text group-hover:shadow-accent">
+              <LuPlay
+                size={26}
+                className="fill-ink text-ink ml-1 group-hover:fill-paper group-hover:text-paper transition-colors"
+                aria-hidden="true"
+              />
             </span>
           </button>
-          <span className="absolute bottom-4 left-5 text-[9px] uppercase tracking-[0.18em] text-paper/60">
+          <Badge variant="dark" className="absolute bottom-4 left-5">
             Design walkthrough
-          </span>
+          </Badge>
         </>
       )}
     </div>

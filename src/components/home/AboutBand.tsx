@@ -37,28 +37,28 @@ export default function AboutBand() {
         {/* Scroll-scrubbed statement */}
         <div ref={statementRef} className="mb-20 md:mb-28">
           <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-muted flex items-center gap-3 mb-8">
-            <span className="w-7 h-px bg-accent" />
+            <span className="w-7 h-px bg-accent" aria-hidden="true" />
             About
           </p>
-          <p className="font-display text-3xl md:text-5xl lg:text-[3.6rem] leading-[1.18] tracking-tight text-ink max-w-5xl">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-5xl lg:text-[3.6rem] leading-[1.2] md:leading-[1.18] tracking-tight text-ink max-w-5xl">
             {statement.split(" ").map((word, i) => (
               <span key={i} className="about-word inline-block mr-[0.28em]">
                 {word === "clarity" ? <em className="italic text-accent">{word}</em> : word}
               </span>
             ))}
-          </p>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20 items-start">
           {/* Portrait */}
           <ScrollReveal>
-            <div className="relative">
+            <div className="relative mb-4 lg:mb-0">
               <ParallaxImage
                 src="/dp-1.png"
                 alt="Dev Shrimali at work"
-                className="aspect-[4/3] rounded-[2rem] border border-line"
+                className="aspect-[4/3] rounded-3xl border border-line"
               />
-              <span className="absolute -bottom-4 left-8 px-5 py-2.5 rounded-full bg-ink text-paper text-xs font-medium shadow-[0_12px_30px_rgba(43,33,24,0.25)] rotate-[-2deg]">
+              <span className="absolute -bottom-4 left-4 sm:left-8 max-w-[calc(100%-2rem)] px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-ink text-paper text-[11px] sm:text-xs font-medium shadow-float rotate-[-2deg]">
                 Designing with empathy since 2019
               </span>
             </div>
@@ -83,7 +83,7 @@ export default function AboutBand() {
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
                 {facts.map((fact) => (
                   <div key={fact.label} className="border-t border-line py-5">
-                    <dt className="text-[10px] uppercase tracking-[0.18em] text-accent mb-2">
+                    <dt className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-text mb-2">
                       {fact.label}
                     </dt>
                     <dd className="text-sm text-ink leading-relaxed">{fact.value}</dd>

@@ -1,61 +1,112 @@
 "use client";
 import Link from "next/link";
+import { LuArrowRight, LuArrowUpRight } from "react-icons/lu";
 import Magnetic from "./Magnetic";
+
+type ButtonVariant = "solid" | "dark" | "outline" | "light" | "ghostDark";
+type ButtonSize = "sm" | "md";
 
 type ButtonProps = {
   href: string;
   children: React.ReactNode;
-  variant?: "solid" | "outline" | "dark";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   external?: boolean;
   magnetic?: boolean;
   arrow?: boolean;
+  fullWidth?: boolean;
+  leadingIcon?: React.ReactNode;
+  trailingIcon?: React.ReactNode;
+  className?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 };
 
-const VARIANTS: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  solid: "bg-accent text-paper shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_6px_rgba(0,0,0,0.25),0_8px_20px_rgba(232,89,12,0.18)] hover:bg-ink hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.25),inset_-2px_-2px_6px_rgba(0,0,0,0.45),0_8px_20px_rgba(43,33,24,0.15)]",
-  dark: "bg-ink text-paper shadow-[inset_2px_2px_4px_rgba(255,255,255,0.25),inset_-2px_-2px_6px_rgba(0,0,0,0.45),0_8px_20px_rgba(43,33,24,0.15)] hover:bg-accent hover:shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.45),inset_-2.5px_-2.5px_6px_rgba(0,0,0,0.25),0_8px_20px_rgba(232,89,12,0.18)]",
-  outline: "bg-white border border-line text-ink shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.9),inset_-2.5px_-2.5px_6px_rgba(43,33,24,0.06),0_6px_14px_rgba(43,33,24,0.03)] hover:border-accent hover:text-accent hover:shadow-[inset_2.5px_2.5px_4px_rgba(255,255,255,0.85),inset_-2.5px_-2.5px_6px_rgba(232,89,12,0.08),0_8px_18px_rgba(232,89,12,0.08)]",
+const VARIANTS: Record<ButtonVariant, string> = {
+  solid:
+    "bg-accent-text text-paper shadow-accent hover:bg-ink hover:shadow-pill",
+  dark:
+    "bg-ink text-paper shadow-pill hover:bg-accent-text hover:shadow-accent",
+  outline:
+    "bg-card border border-line text-ink shadow-card hover:border-accent-text hover:text-accent-text",
+  light:
+    "bg-paper text-ink shadow-float hover:bg-accent-text hover:text-paper",
+  ghostDark:
+    "border border-paper/35 bg-surface/70 backdrop-blur-sm text-paper hover:border-accent-on-dark hover:text-accent-on-dark",
+};
+
+const SIZES: Record<ButtonSize, string> = {
+  sm: "px-4 py-2.5 text-[10px] sm:text-[11px] tracking-[0.15em] gap-2",
+  md: "px-6 py-3.5 sm:px-7 sm:py-4 text-[11px] sm:text-[12px] tracking-[0.16em] gap-2.5",
 };
 
 export default function Button({
   href,
   children,
   variant = "solid",
+  size = "md",
   external = false,
   magnetic = false,
   arrow = false,
+  fullWidth = false,
+  leadingIcon,
+  trailingIcon,
+  className = "",
   onClick,
 }: ButtonProps) {
-  const className = `group inline-flex items-center gap-3 px-7 py-4 rounded-full text-[12px] font-bold uppercase tracking-[0.18em] transition-colors duration-300 active:scale-95 ${VARIANTS[variant]}`;
+  const layout = fullWidth
+    ? "w-full flex items-center justify-between"
+    : "inline-flex items-center justify-center";
 
-  const content = (
+  const combined = `group ${layout} rounded-full font-bold uppercase transition-all duration-300 active:scale-[0.97] ${SIZES[size]} ${VARIANTS[variant]} ${className}`;
+
+  const defaultTrailing = arrow ? (
+    external ? (
+      <LuArrowUpRight
+        size={size === "sm" ? 13 : 15}
+        className="shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+        aria-hidden="true"
+      />
+    ) : (
+      <LuArrowRight
+        size={size === "sm" ? 14 : 16}
+        className="shrink-0 group-hover:translate-x-1 transition-transform duration-200"
+        aria-hidden="true"
+      />
+    )
+  ) : null;
+
+  const content = fullWidth ? (
     <>
-      {children}
-      {arrow && (
-        <svg
-          viewBox="0 0 24 24"
-          className="w-4 h-4 fill-none stroke-current stroke-2 group-hover:translate-x-1 transition-transform duration-200"
-        >
-          <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )}
+      <span className="truncate">{children}</span>
+      {trailingIcon ?? defaultTrailing}
+    </>
+  ) : (
+    <>
+      {leadingIcon}
+      <span>{children}</span>
+      {trailingIcon ?? defaultTrailing}
     </>
   );
 
   const link = external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={combined}
+      onClick={onClick}
+    >
       {content}
     </a>
   ) : href.startsWith("#") ? (
-    <a href={href} className={className} onClick={onClick}>
+    <a href={href} className={combined} onClick={onClick}>
       {content}
     </a>
   ) : (
-    <Link href={href} className={className} onClick={onClick}>
+    <Link href={href} className={combined} onClick={onClick}>
       {content}
     </Link>
   );
 
-  return magnetic ? <Magnetic>{link}</Magnetic> : link;
+  return magnetic ? <Magnetic className={fullWidth ? "w-full" : undefined}>{link}</Magnetic> : link;
 }

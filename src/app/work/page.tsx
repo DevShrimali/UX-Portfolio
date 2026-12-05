@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -7,8 +8,10 @@ export default function WorkPage() {
   return (
     <SmoothScroll>
       <Header />
-      <main className="bg-paper text-ink min-h-screen">
-        <WorkExplorer />
+      <main id="main-content" tabIndex={-1} className="bg-paper text-ink min-h-screen outline-none">
+        <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+          <WorkExplorer />
+        </Suspense>
       </main>
       <Footer />
     </SmoothScroll>

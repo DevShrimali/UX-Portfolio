@@ -2,6 +2,7 @@
 import gsap from "gsap";
 import { LuGraduationCap } from "react-icons/lu";
 import SectionHeading from "@/components/ui/SectionHeading";
+import Badge from "@/components/ui/Badge";
 import { useGsapReveal } from "@/hooks/useGsapReveal";
 import { experience, education } from "@/data/profile";
 
@@ -109,25 +110,24 @@ export default function Journey() {
   const eduRef = useGsapReveal<HTMLDivElement>((container) => {
     gsap.fromTo(
       container.querySelectorAll(".edu-card"),
-      { y: 40, opacity: 0, scale: 0.96 },
+      { y: 32, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        scale: 1,
-        stagger: 0.08,
-        ease: "power2.out",
-        scrollTrigger: { 
-          trigger: container, 
-          start: "top 92%", 
-          end: "top 68%",
-          scrub: 0.6,
+        stagger: 0.07,
+        duration: 0.75,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 86%",
+          once: true,
         },
       }
     );
   });
 
   return (
-    <section id="journey" className="bg-paper py-24 md:py-36">
+    <section id="journey" className="bg-paper py-20 md:py-36 overflow-x-clip">
       <div className="max-w-[80rem] mx-auto px-5 md:px-10">
         <div className="text-center mb-16 md:mb-24">
           <SectionHeading
@@ -169,12 +169,12 @@ export default function Journey() {
                       left ? "md:justify-end md:pr-10 md:order-1" : "md:justify-start md:pl-10 md:order-2"
                     }`}
                   >
-                    <p className="text-[12px] uppercase tracking-[0.18em] text-muted pt-1.5">
-                      {exp.dates}
+                    <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] sm:text-[12px] uppercase tracking-[0.16em] text-muted pt-1.5">
+                      <span>{exp.dates}</span>
                       {exp.current && (
-                        <span className="ml-3 text-[10px] font-bold text-accent bg-accent-soft border border-accent/20 px-2.5 py-1 rounded-full normal-case tracking-[0.1em]">
+                        <Badge variant="accent" className="py-0.5 px-2.5 normal-case tracking-[0.08em]">
                           Now
-                        </span>
+                        </Badge>
                       )}
                     </p>
                   </div>
@@ -188,9 +188,9 @@ export default function Journey() {
                     <h3 className="font-display text-2xl md:text-3xl text-ink leading-snug">
                       {exp.role}
                     </h3>
-                    <p className="text-accent text-sm font-semibold mt-1.5">{exp.company}</p>
+                    <p className="text-accent-text text-sm font-semibold mt-1.5">{exp.company}</p>
                     <p className="text-muted text-xs mt-1">{exp.location}</p>
-                    <p className="text-muted/90 text-[13px] leading-relaxed mt-3 max-w-md md:inline-block">
+                    <p className="text-muted text-[13px] leading-relaxed mt-3 max-w-md md:inline-block">
                       {exp.skills}
                     </p>
                   </div>
@@ -204,32 +204,32 @@ export default function Journey() {
 
         {/* ── Education & certification ── */}
         <div ref={eduRef} className="mt-24 md:mt-32">
-          <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-muted flex items-center gap-3 mb-10">
-            <LuGraduationCap size={15} className="text-accent" />
+          <h3 className="text-[11px] font-bold tracking-[0.22em] uppercase text-muted flex items-center gap-3 mb-10">
+            <LuGraduationCap size={15} className="text-accent-text" aria-hidden="true" />
             Education & certification
-          </p>
- 
+          </h3>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {education.map((edu) => (
               <div
                 key={`${edu.course}-${edu.dates}`}
-                className="edu-card group relative bg-white border border-line/50 rounded-2xl p-6 pr-12 shadow-[inset_2px_2px_4px_rgba(255,255,255,0.9),inset_-2px_-2px_6px_rgba(43,33,24,0.04),0_6px_14px_rgba(43,33,24,0.02)] transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#2b2118] hover:border-transparent hover:shadow-[inset_2px_2px_4px_rgba(255,255,255,0.15),inset_-2px_-2px_6px_rgba(0,0,0,0.4),0_12px_24px_rgba(43,33,24,0.15)]"
+                className="edu-card relative bg-card border border-line rounded-2xl p-6 pr-12 shadow-card transition-colors duration-300 hover:border-accent-text/35"
               >
-                <div className="absolute top-6 right-6">
+                <div className="absolute top-6 right-6" aria-hidden="true">
                   {getEducationIcon(edu.course)}
                 </div>
 
-                <p className="text-[11px] text-muted tracking-wide mb-3 group-hover:text-paper/60 transition-colors duration-500">
+                <p className="text-[11px] text-muted tracking-wide mb-3">
                   {edu.dates}
                 </p>
-                <h4 className="font-semibold text-ink text-[15px] leading-snug mb-1.5 pr-2 group-hover:text-paper transition-colors duration-500">
+                <h4 className="font-semibold text-ink text-[15px] leading-snug mb-1.5 pr-2">
                   {edu.course}
                 </h4>
-                <p className="text-sm text-accent transition-colors duration-500">
+                <p className="text-sm font-medium text-accent-text">
                   {edu.institution}
                 </p>
                 {edu.details && (
-                  <p className="text-[12px] text-muted leading-relaxed mt-3 group-hover:text-paper/50 transition-colors duration-500">
+                  <p className="text-[12px] text-muted leading-relaxed mt-3">
                     {edu.details}
                   </p>
                 )}
@@ -278,11 +278,11 @@ function getEducationIcon(course: string) {
       </svg>
     );
   }
-  if (c.includes("assessment")) {
+  if (c.includes("assessment") || c.includes("accessibility") || c.includes("wcag")) {
     return (
       <svg
         viewBox="0 0 24 24"
-        className="w-5.5 h-5.5 text-muted/30 group-hover:text-accent transition-colors duration-300 ease-out"
+        className="w-5.5 h-5.5 text-muted/40"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
@@ -294,11 +294,11 @@ function getEducationIcon(course: string) {
       </svg>
     );
   }
-  if (c.includes("illustrator")) {
+  if (c.includes("research") || c.includes("google")) {
     return (
       <svg
         viewBox="0 0 24 24"
-        className="w-5.5 h-5.5 text-muted/30 group-hover:text-accent transition-colors duration-300 ease-out"
+        className="w-5.5 h-5.5 text-muted/40"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
@@ -309,7 +309,7 @@ function getEducationIcon(course: string) {
       </svg>
     );
   }
-  if (c.includes("adobe xd") || c.includes("process")) {
+  if (c.includes("design systems") || c.includes("adobe xd") || c.includes("process")) {
     return (
       <svg
         viewBox="0 0 24 24"
